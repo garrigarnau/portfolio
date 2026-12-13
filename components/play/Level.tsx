@@ -1,12 +1,14 @@
 'use client'
 
 import Link from 'next/link'
+import { useRouter } from 'next/navigation'
 import { useEffect, useRef, useState } from 'react'
-import { WORLDS, nextWorld, type Win, type World } from '@/lib/career'
+import { WORLDS, otherWorlds, type Win, type World } from '@/lib/career'
 import { useJournal, winKey } from '@/lib/journal'
 
 // The playable level for one island: a short side-scroller.
-// Signpost = Ask Arnau, coins = the world's wins, ? block = headline fact, cabinet at the end = bonus room + level complete.
+// Signpost = Ask Arnau, coins = the world's wins, ? block = headline fact, cabinet = level complete,
+// then one tunnel to each of the other islands.
 // Everything it shows comes from the World object, so the page below it (the skip view) always matches.
 
 type Card =
@@ -42,7 +44,7 @@ type Bug = Rect & { min: number; max: number; vx: number; alive: boolean }
 
 function buildLevel(world: World) {
   const n = world.wins.length
-  const LEN = 900 + n * 260
+  const LEN = 1260 + n * 260
   const solids: Solid[] = []
   // ground with two gaps, then a long run to the cabinet
   const g1 = 520, g2 = Math.round(LEN * 0.62)
@@ -51,18 +53,20 @@ function buildLevel(world: World) {
   const coins: Coin[] = []
   // coins alternate between floating platforms and the ground, spread between the signpost and the cabinet
   world.wins.forEach((win, i) => {
-    const x = 300 + i * ((LEN - 560) / Math.max(1, n - 1))
+    const x = 300 + i * ((LEN - 920) / Math.max(1, n - 1))
     const high = i % 2 === 0
     if (high) solids.push({ x: x - 64, y: 300, w: 128, h: 18, plat: true })
     coins.push({ x, y: high ? 254 : 360, win, got: false })
   })
   const blocks: Block[] = [{ x: 420, y: 288, w: 34, h: 34, used: false, bump: 0 }]
   const bugs: Bug[] = [{ x: g1 + 300, y: GY - 22, w: 30, h: 22, min: g1 + 130, max: g2 - 40, vx: -1.3, alive: true }]
-  return { LEN, solids, coins, blocks, bugs, sign: 110, cab: LEN - 170 }
+  const tunnels = otherWorlds(world.id).map((to, i) => ({ x: LEN - 330 + i * 170, to }))
+  return { LEN, solids, coins, blocks, bugs, tunnels, sign: 110, cab: LEN - 520 }
 }
 
 export default function Level({ world }: { world: World }) {
   const j = useJournal()
+  const router = useRouter()
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const wrapRef = useRef<HTMLDivElement>(null)
   const keys = useRef({ left: false, right: false, jump: false, use: false })
@@ -72,7 +76,7 @@ export default function Level({ world }: { world: World }) {
   const cardRef = useRef(card)
   cardRef.current = card
   const visited = j.visited
-  const next = nextWorld(world.id)
+  const others = otherWorlds(world.id)
 
   useEffect(() => {
     const canvas = canvasRef.current!, ctx = canvas.getContext('2d')!
@@ -81,7 +85,7 @@ export default function Level({ world }: { world: World }) {
     const SPR = { idle: sprite('idle'), run: sprite('run'), jump: sprite('jump') }
     const L = buildLevel(world)
     const P = { x: 40, y: GY - PH, vx: 0, vy: 0, on: true, face: 1, t: 0, check: 40 }
-    let W = 960, cam = 0, jumpLatch = false, useLatch = false, near: 'sign' | 'cab' | null = null, finished = false
+    let W = 960, cam = 0, jumpLatch = false, useLatch = false, near: string | null = null, finished = false
     let toast = '', toastT = 0, raf = 0, last = 0, acc = 0, got = 0
 
     // Phones get a narrower camera, so Arnau and the coins stay big.
@@ -137,7 +141,12 @@ export default function Level({ world }: { world: World }) {
       near = null
       if (P.on && Math.abs(P.x + PW / 2 - L.sign - 14) < 50) near = 'sign'
       if (P.on && Math.abs(P.x + PW / 2 - L.cab - 22) < 56) near = 'cab'
-      if (k.use && !useLatch && near) { k.use = false; setAnswer(null); setCard(near === 'sign' ? { kind: 'sign' } : { kind: 'done' }) }
+      L.tunnels.forEach((tn, i) => { if (P.on && Math.abs(P.x + PW / 2 - tn.x - 40) < 44) near = `t${i}` })
+      if (k.use && !useLatch && near) {
+        k.use = false
+        if (near.startsWith('t')) { j.visit(world.id); router.push(`/play/${L.tunnels[Number(near.slice(1))].to.id}`) }
+        else { setAnswer(null); setCard(near === 'sign' ? { kind: 'sign' } : { kind: 'done' }) }
+      }
       useLatch = k.use
       if (!finished && P.x > L.cab + 50) { finished = true; j.visit(world.id); setCard({ kind: 'done' }) }
       P.t++
@@ -200,13 +209,22 @@ export default function Level({ world }: { world: World }) {
       ctx.fillStyle = '#ffcf4a'; ctx.beginPath(); ctx.arc(L.cab + 14, GY - 46, 4, 0, 7); ctx.fill()
       ctx.fillStyle = '#ef6b62'; ctx.beginPath(); ctx.arc(L.cab + 32, GY - 46, 4, 0, 7); ctx.fill()
       text(L.cab + 23, GY - 114, 'FINISH', 11, '#1c2230', 'center')
+      // tunnels: stone arches, each painted in the colour of the island it leads to
+      for (const tn of L.tunnels) {
+        ctx.fillStyle = '#6b7080'; ctx.fillRect(tn.x, GY - 104, 80, 104)
+        ctx.fillStyle = '#545866'; for (let y = GY - 100; y < GY; y += 16) for (let x = tn.x + ((y / 16) % 2 ? 0 : 10); x < tn.x + 78; x += 20) ctx.fillRect(x, y, 2, 14)
+        ctx.fillStyle = '#0f1420'; ctx.beginPath(); ctx.moveTo(tn.x + 14, GY); ctx.lineTo(tn.x + 14, GY - 56); ctx.arc(tn.x + 40, GY - 56, 26, Math.PI, 0); ctx.lineTo(tn.x + 66, GY); ctx.fill()
+        ctx.fillStyle = tn.to.colors.land; ctx.fillRect(tn.x - 6, GY - 128, 92, 24)
+        ctx.strokeStyle = '#1c2230'; ctx.lineWidth = 3; ctx.strokeRect(tn.x - 6, GY - 128, 92, 24)
+        text(tn.x + 40, GY - 111, tn.to.short.toUpperCase(), 11, '#1c2230', 'center')
+      }
       // Arnau
       const fr = !P.on ? SPR.jump : Math.abs(P.vx) > 0.6 && (P.t >> 3) % 2 ? SPR.run : SPR.idle
       ctx.save(); ctx.translate(Math.round(P.x + PW / 2), Math.round(P.y + PH - fr.height)); if (P.face < 0) ctx.scale(-1, 1)
       ctx.drawImage(fr, -fr.width / 2, 0); ctx.restore()
       if (near && !cardRef.current) {
         ctx.fillStyle = '#1c2230'; ctx.fillRect(P.x - 26, P.y - 36, 82, 24)
-        text(P.x + 15, P.y - 19, near === 'sign' ? '↓ ASK' : '↓ ENTER', 11, '#fff', 'center')
+        text(P.x + 15, P.y - 19, near === 'sign' ? '↓ ASK' : near === 'cab' ? '↓ ENTER' : '↓ GO', 11, '#fff', 'center')
       }
       ctx.restore()
       if (toastT > 0) {
@@ -254,7 +272,7 @@ export default function Level({ world }: { world: World }) {
   return (
     <section className="plevel" aria-label={`Playable level: ${world.title}`}>
       <div className="plevel__hud">
-        <span>WORLD {world.order} · {world.short.toUpperCase()}</span>
+        <span>ISLAND {world.order} · {world.short.toUpperCase()}</span>
         <span className="pmap__bar" aria-hidden="true"><u style={{ width: `${hud.progress * 100}%` }} /></span>
         <span>COINS {hud.got}/{world.wins.length}</span>
         <button type="button" className="plevel__skip" onClick={skip}>SKIP LEVEL ▸</button>
@@ -267,9 +285,9 @@ export default function Level({ world }: { world: World }) {
           <div className="plevel__over">
             <div className="plevel__card" role="dialog" aria-modal="false" aria-label="Game message">
               {card.kind === 'start' && (<>
-                <span className="pkicker">WORLD {world.order} · {world.period}</span>
+                <span className="pkicker">ISLAND {world.order} · {world.period.toUpperCase()}</span>
                 <h3>{world.title}</h3>
-                <p>Run right, grab the {world.wins.length} coins, hit the <b>?</b> block and ask me something at the signpost. The cabinet at the end finishes the level.</p>
+                <p>Run right, grab the {world.wins.length} coins, hit the <b>?</b> block and ask me something at the signpost. At the end, tunnels lead to the other islands.</p>
                 <div className="plevel__row">
                   <button type="button" className="pbtn" onClick={close} autoFocus>PRESS START ▸</button>
                   <button type="button" className="pbtn pbtn--ghost" onClick={skip}>Skip, just read it</button>
@@ -306,10 +324,8 @@ export default function Level({ world }: { world: World }) {
                 <h3>{world.takeaway}</h3>
                 <p className="plevel__bonus"><b>Bonus room: {world.miniGame.name}.</b> {world.miniGame.pitch} Coming soon.</p>
                 <div className="plevel__row">
-                  {next
-                    ? <Link className="pbtn" href={`/play/${next.id}`}>Next island: {next.short} ▸</Link>
-                    : <Link className="pbtn" href="/play#everything">See everything ▸</Link>}
-                  <Link className="pbtn pbtn--ghost" href="/play">World map</Link>
+                  {others.map((o) => <Link key={o.id} className="pbtn" href={`/play/${o.id}`}>Tunnel to {o.short} ▸</Link>)}
+                  <Link className="pbtn pbtn--ghost" href="/">World map</Link>
                   <button type="button" className="pbtn pbtn--ghost" onClick={() => { setCard(null); document.getElementById('details')?.scrollIntoView({ behavior: 'smooth' }) }}>Read the details</button>
                 </div>
               </>)}
