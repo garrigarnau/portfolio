@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next'
 import { Archivo } from 'next/font/google'
 import './globals.css'
 import SkipLink from '@/components/SkipLink'
+import WebMcp from '@/components/WebMcp'
 
 const archivo = Archivo({
   subsets: ['latin'],
@@ -22,7 +23,7 @@ export const metadata: Metadata = {
   applicationName: 'Arnau Garriga Torné',
   authors: [{ name: 'Arnau Garriga Torné', url: SITE }],
   creator: 'Arnau Garriga Torné',
-  alternates: { canonical: '/' },
+  alternates: { canonical: '/', types: { 'text/markdown': '/llms.txt', 'application/json': '/career.json' } },
   openGraph: {
     type: 'profile',
     url: SITE,
@@ -81,6 +82,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd).replace(/</g, '\\u003c') }}
         />
         <SkipLink />
+        <WebMcp />
         {children}
       </body>
     </html>
