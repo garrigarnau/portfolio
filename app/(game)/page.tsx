@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { PROFILE, WORLDS } from '@/lib/career'
 import HomeMap from '@/components/play/HomeMap'
+import SummaryList from '@/components/play/SummaryList'
 
 // Homepage: the world map fills the first screen. Scrolling down (or "Read everything") gives every fact as text.
 export default function Home() {
@@ -21,16 +22,7 @@ export default function Home() {
                   <h3><Link href={`/play/${w.id}`}>{w.short}</Link></h3>
                 </div>
               </header>
-              <ul className="pexpand">
-                {w.summary.map((x) => (
-                  <li key={x.t}>
-                    <details>
-                      <summary><b>{x.t}</b><span>{x.d}</span></summary>
-                      <p>{x.more}</p>
-                    </details>
-                  </li>
-                ))}
-              </ul>
+              <SummaryList items={w.summary} />
             </article>
           ))}
           </div>
