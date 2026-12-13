@@ -263,7 +263,7 @@ export default function Level({ world }: { world: World }) {
   const skip = () => {
     j.skip(world.id, world.wins.map((w) => winKey(world.id, w.id)))
     setCard(null)
-    document.getElementById('details')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    document.getElementById('glance')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
   }
   const press = (k: 'left' | 'right' | 'jump' | 'use', v: boolean) => (e: React.PointerEvent) => { e.preventDefault(); keys.current[k] = v }
   const callbacks = WORLDS.filter((w) => w.id !== world.id && world.callbacks[w.id] && visited.includes(w.id))
@@ -325,7 +325,6 @@ export default function Level({ world }: { world: World }) {
                 <div className="plevel__row">
                   {others.map((o) => <Link key={o.id} className="pbtn" href={`/play/${o.id}`}>Tunnel to {o.short} ▸</Link>)}
                   <Link className="pbtn pbtn--ghost" href="/">World map</Link>
-                  <button type="button" className="pbtn pbtn--ghost" onClick={() => { setCard(null); document.getElementById('details')?.scrollIntoView({ behavior: 'smooth' }) }}>Read the details</button>
                 </div>
               </>)}
             </div>
