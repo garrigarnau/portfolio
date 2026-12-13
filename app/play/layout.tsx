@@ -1,4 +1,4 @@
-import type { Metadata } from 'next'
+import type { Metadata, Viewport } from 'next'
 import Link from 'next/link'
 import { Silkscreen } from 'next/font/google'
 import { PROFILE } from '@/lib/career'
@@ -11,6 +11,9 @@ export const metadata: Metadata = {
   description: 'Explore Arnau Garriga Torné’s career as a game: four islands for data and AI engineering, building, technical sales and Prosper AI.',
   alternates: { canonical: '/play' },
 }
+
+// Let /play paint under the notch and home bar; play.css pads with the safe-area insets.
+export const viewport: Viewport = { viewportFit: 'cover' }
 
 export default function PlayLayout({ children }: { children: React.ReactNode }) {
   return (
