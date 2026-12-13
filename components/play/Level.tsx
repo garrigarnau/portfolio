@@ -87,7 +87,7 @@ export default function Level({ world }: { world: World }) {
     // Phones get a narrower camera, so Arnau and the coins stay big.
     const fit = () => {
       const cw = wrapRef.current?.clientWidth ?? 960
-      W = cw < 700 ? 600 : 960
+      W = cw < 500 ? 480 : cw < 700 ? 600 : 960
       canvas.width = W; canvas.height = H
       canvas.style.aspectRatio = `${W} / ${H}`
     }

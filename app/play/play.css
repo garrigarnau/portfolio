@@ -295,3 +295,10 @@
 .plevel__pad button{width:68px;height:60px;border:0;background:#2f3850;color:#fff;font-family:var(--font-pixel),monospace;font-size:14px;box-shadow:inset 0 0 0 2px #47516c,0 4px 0 #000;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 .plevel__pad button:active{transform:translateY(4px);box-shadow:inset 0 0 0 2px #47516c}
 @media (hover:none),(max-width:700px){.plevel__pad{display:flex}}
+@media (max-width:500px){
+  .plevel__over{padding:6px}
+  .plevel__card{padding:12px;gap:8px}
+  .plevel__card h3{font-size:1.1rem}
+  .plevel__card p{font-size:14px;line-height:1.4}
+  .plevel__card .pbtn{padding:10px 12px;font-size:12px}
+}
