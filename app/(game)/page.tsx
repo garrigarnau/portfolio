@@ -20,10 +20,8 @@ export default function Home() {
               <header>
                 <b style={{ background: w.colors.land }}>{w.order}</b>
                 <div>
-                  <h3><Link href={`/play/${w.id}`}>{w.title}</Link></h3>
-                  <p>{w.tagline}</p>
+                  <h3><Link href={`/play/${w.id}`}>{w.short}</Link></h3>
                 </div>
-                <span className="pall__period">{w.period}</span>
               </header>
               {w.stats && <Stats stats={w.stats} />}
               <ul className="pfacts">

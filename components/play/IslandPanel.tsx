@@ -9,8 +9,8 @@ export default function IslandPanel({ world }: { world: World }) {
   const j = useJournal()
   return (
     <aside className="ppanel" aria-label={`${world.short} at a glance`} style={{ ['--land' as string]: world.colors.land }}>
-      <span className="pkicker">ISLAND {world.order} · {world.period.toUpperCase()}</span>
-      <h1>{world.title}</h1>
+      <span className="pkicker">ISLAND {world.order}</span>
+      <h1>{world.short}</h1>
       <dl className="ppanel__list">
         {world.summary.map((s) => (
           <div key={s.t}><dt>{s.t}</dt><dd>{s.d}</dd></div>
