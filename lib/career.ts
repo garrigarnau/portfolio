@@ -181,15 +181,15 @@ export const WORLDS: World[] = [
     summary: [
       { t: 'Role', d: 'Founding Sales Engineer, joined as FDE', more: 'Forward Deployed Engineer from July 2026, then founded the Sales Engineering function in September.' },
       { t: 'Built', d: 'Demo platform, 60+ custom demos, EHR integrations', more: 'The demo platform 12+ AEs use (voice agents for each specialty and EHR), 60+ custom demos, and production EHR integrations: athenaOne, ModMed, eClinicalWorks, gGastro.' },
-      { t: 'Results', d: '1,000+ demos · 47 deals · $2.1M won', more: '1,000+ live demos, 47 deals supported, 13 closed-won worth $2.1M, plus $10.6M in open pipeline.' },
+      { t: 'Results', d: '1,000+ demos · 47 deals · $12.7M supported', more: '1,000+ live demos, and 47 deals worth $12.7M supported as the technical lead.' },
       { t: 'In deals', d: 'RFPs, security, HIPAA', more: 'Technical point of contact: RFPs, security questionnaires, integrations, data handling and HIPAA. Recurring buyer needs became product features.' },
     ],
     takeaway: 'Today: the engineer, builder and seller in one role, with numbers to show for it.',
-    headline: { label: '$2.1M closed-won', text: '13 deals, plus $10.6M in pipeline' },
+    headline: { label: '$12.7M in deals supported', text: '47 deals as the technical lead' },
     stats: [
       { value: '1,000+', label: 'Live demos', context: 'Run by 12+ Account Executives on the platform he built' },
       { value: '47', label: 'Deals supported', context: 'As the technical point of contact' },
-      { value: '$2.1M', label: 'Closed-won', context: '13 deals, plus $10.6M still open' },
+      { value: '$12.7M', label: 'Deal value supported', context: 'Across the 47 deals' },
     ],
     wins: [
       { id: 'fde', label: 'Joined as FDE', tag: 'The journey', period: '07/2026',
@@ -206,14 +206,14 @@ export const WORLDS: World[] = [
         detail: 'Production code for athenaOne, ModMed, eClinicalWorks.' },
       { id: 'deals', label: 'In the deal', tag: 'Technical sales', period: '2026',
         detail: 'Technical lead in deals: RFPs, security, HIPAA.',
-        stat: { value: '$2.1M', context: 'closed-won across 47 deals supported, plus $10.6M open' } },
+        stat: { value: '$12.7M', context: 'in deals supported (47 deals)' } },
     ],
     entries: [
       { org: 'Prosper AI · AI voice agents for healthcare', role: 'Founding Sales Engineer', period: '09/2026 – present',
         points: [
           'Built and owns the demo platform where 12+ Account Executives have run 1,000+ live demos: voice agents for each specialty and EHR, across the whole patient journey.',
           'Founded the Sales Engineering function: built the voice agents and turned each new product into a demo flow.',
-          'Supported 47 deals: 13 closed-won worth $2.1M, plus $10.6M in open pipeline. Built 60+ custom demos for needs the product did not yet cover.',
+          'Supported 47 deals worth $12.7M. Built 60+ custom demos for needs the product did not yet cover.',
           'Technical point of contact in deals: RFPs, security and technical questionnaires, integrations, data handling and HIPAA.',
           'Production code for EHR integrations (athenaOne, ModMed, eClinicalWorks, gGastro), so the demo matches what a client gets after signing.',
           'Turned recurring prospect needs into fully productized capabilities that opened new sales paths.',
@@ -223,7 +223,7 @@ export const WORLDS: World[] = [
     ],
     questions: [
       { q: 'What do you do at Prosper?', a: 'Founding Sales Engineer: I build the demos and lead the technical side of deals.' },
-      { q: 'What is your best result?', a: '$2.1M closed-won and 60+ custom demos.' },
+      { q: 'What is your best result?', a: '$12.7M in deals supported and 60+ custom demos.' },
       { q: 'Do you still write code?', a: 'Yes, EHR integrations in production.' },
     ],
     callbacks: {
