@@ -75,7 +75,7 @@ export default function HomeMap() {
           ))}
           {WORLDS.map((w) => {
             const s = layout.isles[w.id], big = w.id === 'prosper', small = layout === TALL
-            const ty = w.id === 'career' ? s.y - s.ry * 0.28 : s.y - 4
+            const ty = w.id === 'career' ? s.y - s.ry * 0.12 : s.y + 9
             return (
               <a
                 key={w.id}
@@ -91,7 +91,6 @@ export default function HomeMap() {
                 <ellipse cx={s.x} cy={s.y + 10} rx={s.rx + 8} ry={s.ry + 8} fill="#f3e3b5" />
                 <ellipse className="pmap__land" cx={s.x} cy={s.y} rx={s.rx} ry={s.ry} fill={w.colors.land} />
                 <text x={s.x} y={ty} textAnchor="middle" fontSize={big ? layout.big : layout.name}>{w.short.toUpperCase()}</text>
-                <text x={s.x} y={ty + layout.sub + 8} textAnchor="middle" fontSize={layout.sub}>{w.period.toUpperCase()}</text>
                 {w.id === 'career' && (
                   <g aria-hidden="true">
                     <path d={`M${s.x - s.rx * 0.72},${s.y + s.ry * 0.38} H${s.x + s.rx * 0.72}`} stroke="#1c2230" strokeWidth={2} strokeDasharray="2 5" />
@@ -124,7 +123,6 @@ export default function HomeMap() {
 
         {hw && (
           <div className="phome__sign" style={{ left: Math.min(box.w - 140, Math.max(140, at(hw.id).left)), top: at(hw.id).top }} aria-hidden="true">
-            <span className="pkicker">{hw.period.toUpperCase()}</span>
             <strong>{hw.short}</strong>
             <ul>{hw.summary.slice(0, 3).map((x) => <li key={x.t}><b>{x.t}</b> {x.d}</li>)}</ul>
           </div>

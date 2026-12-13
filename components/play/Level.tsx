@@ -166,7 +166,6 @@ export default function Level({ world }: { world: World }) {
       for (let k = -1; k < 8; k++) { const hx = k * 220 - ((cam * 0.3) % 220); ctx.beginPath(); ctx.ellipse(hx + 110, GY + 10, 140, 110 + (Math.abs(k) % 3) * 25, 0, Math.PI, 0); ctx.fill() }
       ctx.save(); ctx.translate(-Math.round(cam), 0)
       text(200, 140, world.short.toUpperCase(), 56, 'rgba(28,34,48,.14)')
-      text(204, 176, world.period.toUpperCase(), 18, 'rgba(28,34,48,.3)')
       for (const s of L.solids) {
         if (s.x + s.w < cam || s.x > cam + W || s.h === H) continue
         ctx.fillStyle = c.ground; ctx.fillRect(s.x, s.y, s.w, s.h)
@@ -285,8 +284,8 @@ export default function Level({ world }: { world: World }) {
           <div className="plevel__over">
             <div className="plevel__card" role="dialog" aria-modal="false" aria-label="Game message">
               {card.kind === 'start' && (<>
-                <span className="pkicker">ISLAND {world.order} · {world.period.toUpperCase()}</span>
-                <h3>{world.title}</h3>
+                <span className="pkicker">ISLAND {world.order}</span>
+                <h3>{world.short}</h3>
                 <p>Run right, grab the {world.wins.length} coins, hit the <b>?</b> block and ask me something at the signpost. At the end, tunnels lead to the other islands.</p>
                 <div className="plevel__row">
                   <button type="button" className="pbtn" onClick={close} autoFocus>PRESS START ▸</button>

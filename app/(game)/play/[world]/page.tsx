@@ -39,9 +39,8 @@ export default function WorldPage({ params }: { params: { world: string } }) {
       <div className="pdetails">
         <article className="pworld" style={{ ['--land' as string]: w.colors.land, ['--ground' as string]: w.colors.ground }}>
           <header id="details" className="pworld__head" style={{ background: `linear-gradient(${w.colors.sky[0]}, ${w.colors.sky[1]})` }}>
-            <span className="pkicker">THE DETAILS · {w.period.toUpperCase()}</span>
-            <h2>{w.title}</h2>
-            <p>{w.tagline}</p>
+            <span className="pkicker">THE DETAILS</span>
+            <h2>{w.short}</h2>
             <div className="pblock" role="note">
               <span aria-hidden="true">?</span>
               <div><strong>{w.headline.label}</strong>{w.headline.text}</div>
