@@ -8,7 +8,7 @@ export default function SummaryList({ items }: { items: World['summary'] }) {
         <li key={x.t}>
           <details>
             <summary><b>{x.t}</b><span>{x.d}</span></summary>
-            <p>{x.more}</p>
+            <p>{x.more}{x.link && <> <a className="pexpand__link" href={x.link.href} target="_blank" rel="noopener noreferrer">{x.link.label} ↗</a></>}</p>
           </details>
         </li>
       ))}

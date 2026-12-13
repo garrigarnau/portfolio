@@ -40,6 +40,7 @@ export default function WorldPage({ params }: { params: { world: string } }) {
               <div className="pentry__top"><strong>{e.role}</strong><span>{e.period}</span></div>
               <em>{e.org}</em>
               <ul>{e.points.map((pt) => <li key={pt}>{pt}</li>)}</ul>
+              {e.link && <a className="pexpand__link" href={e.link.href} target="_blank" rel="noopener noreferrer">{e.link.label} ↗</a>}
             </div>
           ))}
         </div>

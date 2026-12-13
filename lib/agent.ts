@@ -10,6 +10,13 @@ export function careerData() {
     location: PROFILE.location,
     contact: { email: PROFILE.email, linkedin: PROFILE.linkedin, github: PROFILE.github },
     cv: `https://arnaugarriga.com${PROFILE.cv}`,
+    thesis: {
+      title: 'Design and evaluation of an industrialisation methodology for Root Cause Analysis based on Machine Learning models',
+      grade: '9.6/10',
+      university: 'Universitat Autònoma de Barcelona, with Aizon AI, 2026',
+      language: 'Catalan, with an English abstract',
+      pdf: `https://arnaugarriga.com${PROFILE.thesis}`,
+    },
     islands: WORLDS.map((w) => ({
       id: w.id,
       name: w.short,
@@ -31,6 +38,7 @@ export function careerMarkdown() {
     'This site is a small game: a world map with three islands. Everything it shows is also here as text.',
     '',
     `- CV (PDF): ${d.cv}`,
+    `- Bachelor’s thesis (PDF, ${d.thesis.grade}): ${d.thesis.pdf} (${d.thesis.title}; ${d.thesis.language})`,
     `- Email: ${d.contact.email}`,
     `- LinkedIn: ${d.contact.linkedin}`,
     `- GitHub: ${d.contact.github}`,

@@ -19,7 +19,7 @@ export type Win = {
   stat?: { value: string; context: string }
 }
 export type Stat = { value: string; label: string; context: string }
-export type Entry = { org: string; role: string; period: string; points: string[] }
+export type Entry = { org: string; role: string; period: string; points: string[]; link?: { label: string; href: string } }
 export type Question = { q: string; a: string }
 
 export type World = {
@@ -31,7 +31,7 @@ export type World = {
   /** One line that sums the world up. Shown on the map and the level-complete card. */
   tagline: string
   /** The island at a glance: short titles with a few words each. Shown beside the level. */
-  summary: { t: string; d: string; more: string }[]
+  summary: { t: string; d: string; more: string; link?: { label: string; href: string } }[]
   /** What the visitor carries into the next worlds. Shown in the journal. */
   takeaway: string
   /** The headline fact revealed by the "?" block. */
@@ -55,6 +55,7 @@ export const PROFILE = {
   linkedin: 'https://www.linkedin.com/in/arnau-garriga-696991163',
   github: 'https://github.com/garrigarnau',
   cv: '/Arnau_Garriga_Torne_CV.pdf',
+  thesis: '/Arnau_Garriga_Torne_Thesis.pdf',
   oneLiner: 'A builder who works with AI, and sells what he builds.',
   roles: 'Founding Sales Engineer · Data Engineer · Builder',
 }
@@ -69,7 +70,7 @@ export const WORLDS: World[] = [
     tagline: 'What I’m good at, what I like doing, and what I’ve built.',
     summary: [
       { t: 'Builder', d: 'Livea, AI for small companies, a route optimizer', more: 'Livea: AI ticketing on WhatsApp for property managers. For small companies: an HR chatbot on Teams, AI email triage and document extraction (70% less manual entry). A route optimizer for my first client.' },
-      { t: 'AI engineer', d: 'RAG systems, explainable ML (thesis 9.6/10)', more: 'RAG systems and production optimization for pharma at Aizon. Thesis: an explainable model that predicts pharma batch yield, beat XGBoost, graded 9.6/10.' },
+      { t: 'AI engineer', d: 'RAG systems, explainable ML (thesis 9.6/10)', more: 'RAG systems and production optimization for pharma at Aizon. Thesis: an explainable model that predicts pharma batch yield, beat XGBoost, graded 9.6/10.', link: { label: 'Read the thesis (PDF)', href: '/Arnau_Garriga_Torne_Thesis.pdf' } },
       { t: 'Technical seller', d: 'Demos, deals, security reviews', more: 'Demos for pharma at Aizon. At Prosper: technical lead on 49 deals, RFPs, security and HIPAA questionnaires.' },
       { t: 'Likes', d: 'Customers and code. Build fast, learn fast.', more: 'Sitting between customers and engineering: find the real problem, then ship something fast to solve it.' },
       { t: 'Speaks', d: 'Catalan, Spanish, English, some Portuguese', more: 'Catalan and Spanish (native), English (professional), Portuguese (A2).' },
@@ -124,7 +125,7 @@ export const WORLDS: World[] = [
       { t: '2024 · Lawwwing', d: 'Data pipelines intern', more: 'Python and SQL pipelines for lead generation: web scraping, PDF parsing, scheduled jobs on VMs.' },
       { t: '2025–26 · Aizon AI', d: 'AI engineer + technical sales', more: 'Technical sales, demos and demo tools for pharma clients, plus AI for production optimization and RAG.' },
       { t: '2025–26 · Side projects', d: 'Livea, AI for small companies', more: 'Livea: AI ticketing on WhatsApp for property managers. For small companies: an HR chatbot on Teams, AI email triage and document extraction (70% less manual entry).' },
-      { t: '2026 · Thesis', d: 'Explainable ML, 9.6/10', more: 'Explainable ML for pharma root cause analysis, with Aizon: 15.6% less error than the baseline, beat XGBoost, about $5M a year in yield found.' },
+      { t: '2026 · Thesis', d: 'Explainable ML, 9.6/10', more: 'Explainable ML for pharma root cause analysis, with Aizon: 15.6% less error than the baseline, beat XGBoost, about $5M a year in yield found.', link: { label: 'Read the thesis (PDF)', href: '/Arnau_Garriga_Torne_Thesis.pdf' } },
       { t: '2026 · Prosper AI', d: 'Founding Sales Engineer', more: 'Joined as Forward Deployed Engineer in July 2026, Founding Sales Engineer since September.' },
     ],
     takeaway: 'Data engineering first, then AI, then selling it: each step built on the last.',
@@ -146,7 +147,7 @@ export const WORLDS: World[] = [
         stat: { value: '9.6/10', context: 'thesis grade' } },
     ],
     entries: [
-      { org: 'Bachelor’s thesis, with Aizon AI', role: 'Interpretable ML for Root Cause Analysis · 9.6/10', period: '06/2026',
+      { org: 'Bachelor’s thesis, with Aizon AI · tutor Joan Piedrafita', role: 'Interpretable ML for Root Cause Analysis · 9.6/10', period: '06/2026', link: { label: 'Read the thesis (PDF)', href: '/Arnau_Garriga_Torne_Thesis.pdf' },
         points: ['Designed an Explainable Boosting Machine method for pharma manufacturing that cut prediction error 15.6% vs baseline and outperformed XGBoost.', 'Identified an estimated $5M/year in yield gains (up to $26.8M/year).'] },
       { org: 'Aizon AI', role: 'Technical Sales Engineer & AI Engineer', period: '01/2025 – 06/2026',
         points: ['Supported technical sales, product demos and demo-enabling tools for pharmaceutical clients.', 'AI-driven production optimization, automation tools and RAG systems.'] },
