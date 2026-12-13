@@ -10,10 +10,9 @@ export default function Home() {
       <div className="pwrap">
         <section id="everything" className="pall" aria-labelledby="everything-title">
           <div className="pall__head">
-            <span className="pkicker">NO TIME TO PLAY?</span>
             <h2 id="everything-title">Everything, on one page</h2>
-            <p>{PROFILE.oneLiner}</p>
           </div>
+          <div className="pall__grid">
           {WORLDS.map((w) => (
             <article key={w.id} className="pall__world" style={{ ['--land' as string]: w.colors.land }}>
               <header>
@@ -29,6 +28,7 @@ export default function Home() {
               </dl>
             </article>
           ))}
+          </div>
           <p className="pall__contact">
             {PROFILE.email} · <a href={PROFILE.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a> · <a href={PROFILE.cv} download>Download the CV</a> · <Link href="/classic">Classic site</Link>
           </p>
