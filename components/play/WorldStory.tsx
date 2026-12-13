@@ -2,17 +2,18 @@
 
 import { useEffect, useState } from 'react'
 import { WORLDS, type World } from '@/lib/career'
-import { useJournal, winKey } from '@/lib/journal'
+import { useJournal } from '@/lib/journal'
 
-// The interactive part of a world page: marks the island as visited, collects its wins,
+// The interactive part of a world page: marks the island as visited,
 // shows lines that depend on islands seen before, and the "Ask Arnau" signpost.
 export default function WorldStory({ world }: { world: World }) {
   const j = useJournal()
   const [open, setOpen] = useState<number | null>(null)
 
-  // Until the playable level lands, reading the world page counts as finishing it.
+  // Opening an island counts as visiting it, so later islands can refer back to it.
+  // Coins are only collected by playing, or all at once with Skip level.
   useEffect(() => {
-    j.skip(world.id, world.wins.map((w) => winKey(world.id, w.id)))
+    j.visit(world.id)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [world.id])
 

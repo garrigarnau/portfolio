@@ -5,6 +5,7 @@ import { WORLDS, getWorld, nextWorld } from '@/lib/career'
 import WorldStory from '@/components/play/WorldStory'
 import Journal from '@/components/play/Journal'
 import Coins from '@/components/play/Coins'
+import Level from '@/components/play/Level'
 import Stats from '@/components/play/Stats'
 
 export function generateStaticParams() {
@@ -17,8 +18,7 @@ export function generateMetadata({ params }: { params: { world: string } }): Met
   return { title: w.title, description: `${w.tagline} ${w.wins.map((x) => x.label).join(' · ')}.`, alternates: { canonical: `/play/${w.id}` } }
 }
 
-// For now this is the "skip" view of a level: everything the level reveals, readable at once.
-// The playable level will sit on top of it, with a Skip button that lands here.
+// The playable level sits on top. Below it is the "skip" view: everything the level reveals, readable at once.
 export default function WorldPage({ params }: { params: { world: string } }) {
   const w = getWorld(params.world)
   if (!w) notFound()
@@ -33,7 +33,9 @@ export default function WorldPage({ params }: { params: { world: string } }) {
 
       <div className="pgrid">
         <article className="pworld" style={{ ['--land' as string]: w.colors.land, ['--ground' as string]: w.colors.ground }}>
-          <header className="pworld__head" style={{ background: `linear-gradient(${w.colors.sky[0]}, ${w.colors.sky[1]})` }}>
+          <Level world={w} />
+
+          <header id="details" className="pworld__head" style={{ background: `linear-gradient(${w.colors.sky[0]}, ${w.colors.sky[1]})` }}>
             <span className="pkicker">WORLD {w.order} · {w.period}</span>
             <h1>{w.title}</h1>
             <p>{w.tagline}</p>
