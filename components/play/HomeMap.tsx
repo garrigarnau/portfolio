@@ -20,9 +20,9 @@ const WIDE: Layout = {
 }
 // Phones: the islands stack top to bottom, so the map reads as the story.
 const TALL: Layout = {
-  w: 450, h: 800, name: 26, big: 30, sub: 14,
-  isles: { who: { x: 190, y: 270, rx: 120, ry: 62 }, career: { x: 225, y: 450, rx: 175, ry: 70 }, prosper: { x: 225, y: 630, rx: 180, ry: 86 } },
-  bridges: [[200, 332, 210, 386], [228, 520, 228, 548]],
+  w: 400, h: 860, name: 24, big: 28, sub: 14,
+  isles: { who: { x: 150, y: 235, rx: 118, ry: 56 }, career: { x: 245, y: 455, rx: 138, ry: 60 }, prosper: { x: 195, y: 668, rx: 158, ry: 72 } },
+  bridges: [[178, 289, 214, 397], [222, 513, 206, 598]],
 }
 const STEPS = ['UAB', 'FREELANCE', 'LAWWWING', 'AIZON', 'PROSPER']
 const waves = (l: Layout) => Array.from({ length: 22 }, (_, k) => ({ x: ((k * 97) % (l.w - 30)) + 10, y: ((k * 61) % (l.h - 30)) + 12 }))
