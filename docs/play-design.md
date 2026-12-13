@@ -45,7 +45,7 @@ The map suggests the next island in story order: Data & AI → Builder → Tech 
 
 ### 1 · Data & AI: Data Engineer with an AI background (2022 – 2026)
 - **?** Thesis graded 9.6/10
-- **Numbers:** 9.6/10 thesis · 15.6% less error predicting batch yield · ~$5M/yr yield to recover
+- **Numbers:** 9.6/10 thesis
 - **Coins (the path, and what he did at each step):** Degree (data foundations) · Lawwwing (data pipelines) · Aizon AI (AI in production) · Thesis (explainable ML)
 - **Ask Arnau:** What kind of engineer are you? · What was your thesis about? · What did you do before Aizon?
 - **Bonus room, Root Cause:** a plant lost 8% of its yield; guess the driver, then see the model's ranking.
@@ -54,7 +54,7 @@ The map suggests the next island in story order: Data & AI → Builder → Tech 
 
 ### 2 · Builder: Builder & entrepreneur (2022 – 2026)
 - **?** First paying client in 2022
-- **Numbers:** 3 ventures · −70% manual data entry
+- **Numbers:** 3 ventures
 - **Coins (projects):** Livea · AI consulting · Route optimizer · Market data
 - **Ask Arnau:** What have you built on your own? · Why build on the side?
 - **Because you visited Data & AI:** the RAG idea behind the Teams chatbot.

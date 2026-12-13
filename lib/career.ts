@@ -68,8 +68,6 @@ export const WORLDS: World[] = [
     headline: { label: 'Thesis graded 9.6/10', text: 'Explainable machine learning for pharma manufacturing, with Aizon AI' },
     stats: [
       { value: '9.6/10', label: 'Thesis grade', context: 'Bachelor’s thesis at UAB, done with Aizon AI' },
-      { value: '15.6%', label: 'Less prediction error', context: 'Predicting pharma batch yield, vs the baseline model. It also beat XGBoost.' },
-      { value: '~$5M/yr', label: 'Yield to recover', context: 'Estimated yearly gains the model found for a pharma plant (up to $26.8M)' },
     ],
     wins: [
       { id: 'degree', label: 'Degree', tag: 'Data foundations', period: '2022 – 2026',
@@ -79,8 +77,8 @@ export const WORLDS: World[] = [
       { id: 'aizon', label: 'Aizon AI', tag: 'AI in production', period: '2025 – 2026',
         detail: 'AI engineer for pharma clients: production optimization, automation tools and RAG systems, AI that answers from a company’s own documents.' },
       { id: 'thesis', label: 'Thesis', tag: 'Explainable ML', period: '2026',
-        detail: 'Built a model that predicts how much of a pharma batch will be usable, and shows why yield drops so plant engineers can act on it. It beat the baseline model and XGBoost.',
-        stat: { value: '~$5M/yr', context: 'estimated yield gains found, graded 9.6/10' } },
+        detail: 'Built a model that predicts how much of a pharma batch will be usable, and shows why yield drops so plant engineers can act on it. Done with Aizon AI.',
+        stat: { value: '9.6/10', context: 'thesis grade' } },
     ],
     entries: [
       {
@@ -147,14 +145,12 @@ export const WORLDS: World[] = [
     headline: { label: 'First paying client in 2022', text: 'Three ventures since: freelance, AI consulting and Livea' },
     stats: [
       { value: '3', label: 'Ventures', context: 'Freelance clients, AI consulting for SMEs, and Livea' },
-      { value: '−70%', label: 'Manual data entry', context: 'With a document extraction pipeline built for an SME client' },
     ],
     wins: [
       { id: 'livea', label: 'Livea', tag: 'Own product', period: '2025 – 2026',
         detail: 'AI ticketing for property managers. Tenants write on WhatsApp and an AI agent sorts, answers and files the ticket. Built end to end: React, Nest.js, FastAPI, LangChain.' },
       { id: 'consulting', label: 'AI consulting', tag: 'AI for small companies', period: '2025 – 2026',
-        detail: 'Brought AI into SMEs’ daily work: an HR chatbot inside Microsoft Teams, an email platform where AI decides what to do with each message, and document extraction.',
-        stat: { value: '−70%', context: 'manual data entry with the extraction pipeline' } },
+        detail: 'Brought AI into SMEs’ daily work: an HR chatbot inside Microsoft Teams, an email platform where AI decides what to do with each message, and a tool that reads documents so nobody has to type them in by hand.' },
       { id: 'route', label: 'Route optimizer', tag: 'First client', period: '2022 – 2023',
         detail: 'Delivery route planning for Carns Romeu, a meat distributor, using Python, Java and Google Maps data, running on Google Cloud.' },
       { id: 'market', label: 'Market data', tag: 'Automation', period: '2022 – 2023',
