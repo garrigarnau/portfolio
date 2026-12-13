@@ -7,7 +7,7 @@ export default function Hero() {
         <div className="hero__head">
           <h1 className="hero__title" id="hero-title">
             <span className="mask"><span className="mask__line">Arnau Garriga</span></span>
-            <span className="mask"><span className="mask__line hero__sub">Data Engineer &amp; Founding Sales Engineer, Barcelona</span></span>
+            <span className="mask"><span className="mask__line hero__sub">Data Engineer · Founding GTM &amp; Growth Engineer, Barcelona</span></span>
           </h1>
         </div>
 

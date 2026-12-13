@@ -17,7 +17,7 @@ export default function Work() {
             </div>
             <div className="work__header">
               <div className="work__heading">
-                <h3 className="work__role">Founding Sales Engineer</h3>
+                <h3 className="work__role">Founding GTM &amp; Growth Engineer</h3>
                 <p className="work__org">Prosper AI <span className="work__about">Backed by $35M from a16z, Emergence and Y Combinator, Prosper AI builds voice AI agents that handle patient and payer calls for healthcare.</span></p>
               </div>
               <div className="work__brand">
