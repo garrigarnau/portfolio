@@ -1,89 +1,41 @@
-# /play: level design
+# The game: design
 
-A world map with four islands. Each island is a short platformer level about one side of Arnau's career. All facts come from `lib/career.ts`, which comes from the CV. No AI is needed: every answer is written in advance.
+The homepage (`/`) is a full-screen world map with three islands joined by bridges. Each island (`/play/<island>`) is a short platformer level with the island at a glance beside it, and the full details below. All facts come from `lib/career.ts`, which comes from the CV. No AI: every answer is written in advance.
 
-## What every visitor should leave knowing
+## The three islands
 
-1. **Prosper AI, now.** Founding Sales Engineer: 1,000+ demos, 47 deals, $2.1M closed-won.
-2. **Builder and entrepreneur.** Livea, AI consulting for SMEs, freelance since 2022.
-3. **Data Engineer with an AI background.** UAB degree, 9.6/10 thesis, RAG at Aizon.
-4. **Technical sales and go-to-market.** Pharma demos, RFPs and HIPAA, founded Sales Engineering.
+| Island | What it says | ? block | Coins | Bonus room |
+|---|---|---|---|---|
+| **Who I am** (`/play/who`) | A builder who works with AI | I build things with AI | Builder · AI engineer · Technical seller · What I like · Off the clock | Route Rush |
+| **Career** (`/play/career`) | Every step, 2022 → 2026 | Thesis graded 9.6/10 | UAB · Freelance · Lawwwing · Aizon AI · Thesis | Root Cause |
+| **Prosper AI** (`/play/prosper`, biggest) | Founding Sales Engineer, now | $2.1M closed-won | Joined as FDE · Sales Eng #1 · Demo platform · Custom demos · EHR integrations · In the deal | Demo Day |
 
-Tools and languages from the bottom of the CV are not shown as content.
+Coins show a short, general label; picking one up shows the specific fact. Prosper has a strip of headline numbers (1,000+ demos · 47 deals · $2.1M · 7 of 9), each with what it means.
 
-## Ways to get through it
+## The homepage map
 
-| If the visitor… | They use | They land on |
-|---|---|---|
-| wants to play | the map, then the level | the level, then the bonus room, then "level complete" |
-| cares about one area | "I'm hiring for…" buttons on the map | that island |
-| doesn't want to play a level | **Skip level** (always visible in the level) | the world page `/play/<world>` with everything the level holds |
-| doesn't want to play at all | **Read everything** (top bar and under the map) | `/play#everything`, every win on one page |
-| wants the old site | **Classic site** | `/` |
+- Top left: name and roles. Top right: Read everything, CV, music on/off.
+- Bottom left: the save file (islands visited, coins, one takeaway per island). Hidden on phones.
+- Bottom right: "Start with" buttons (Who I am · My career · Latest job). The next unvisited island is highlighted.
+- Hovering an island shows a sign with its first three summary lines. Clicking walks Arnau there and opens the level.
+- On phones the islands stack top to bottom, so the map reads as the story.
+- Scrolling down (or Read everything) shows every fact as text.
 
-Skipping never loses information: the world page shows every win, the "?" fact, the questions and the jobs behind it, and it counts as visited.
+## An island page
 
-## Context that carries between levels
+- **Left:** the level. Signpost (Ask Arnau, plus "Because you visited…" lines from other islands), coins, a ? block, a bug, a cabinet that completes the level, then **one tunnel per other island**: stand at a tunnel and press ↓ to travel there.
+- **Right (below on phones):** the island at a glance: short titles with a few words each, coins found, and tunnel buttons to the other islands.
+- **Skip level** is always visible; it collects every coin and scrolls to the details.
+- **Below:** the details (? fact, numbers, coins with popups, Ask Arnau, where it happened, bonus room).
 
-The **journal** (right side on desktop, below on mobile) holds what the visitor has picked up so far: the islands visited, one takeaway line per island, and the wins collected. It's stored in the browser, so it survives page loads but isn't shared.
+## Context between islands
 
-Later islands refer back to earlier ones. Each world has `callbacks`: lines that only appear if the visitor has been to that other island, under **Because you visited**. For example, after Data & AI, the Builder island says the same RAG idea powers the Teams HR chatbot. Prosper has a callback for each of the three other islands, so it reads as the place where they all come together.
+The journal (browser storage) keeps islands visited and coins found. Each island has callbacks that only show once the visitor has seen the other island, so the three tie together in any order.
 
-The map suggests the next island in story order: Data & AI → Builder → Tech Sales → Prosper.
+## Music
 
-## Inside every level (same template, about 45 seconds)
+An original chiptune made with Web Audio in `lib/music.ts`. Off by default, toggled with ♪ in the corner, remembered per browser, and only starts after a tap or key press.
 
-1. **Title card** in the background: world name and period.
-2. **Signpost "Ask Arnau"** at the start: 2–3 questions to pick from. Answers are fixed text.
-3. **Coins** with a short, general label. Picking one up opens a popup with the specific fact (and a number with its context when there is one), and adds it to the journal.
-4. **One "?" block** with the world's headline fact.
-5. **One bug** to jump on (flavour only, no lives).
-6. **Arcade cabinet** at the end: the bonus room mini-game (optional, about 30 seconds).
-7. **Level complete card**: takeaway line, wins, "Next island" and "World map".
+## Still to do
 
-## The four islands
-
-### 1 · Data & AI: Data Engineer with an AI background (2022 – 2026)
-- **?** Thesis graded 9.6/10
-- **Numbers:** 9.6/10 thesis
-- **Coins (the path, and what he did at each step):** Degree (data foundations) · Lawwwing (data pipelines) · Aizon AI (AI in production) · Thesis (explainable ML)
-- **Ask Arnau:** What kind of engineer are you? · What was your thesis about? · What did you do before Aizon?
-- **Bonus room, Root Cause:** a plant lost 8% of its yield; guess the driver, then see the model's ranking.
-- **Jobs shown:** UAB, thesis with Aizon, Aizon (AI engineering), Lawwwing.
-- **Takeaway:** an engineer first: data pipelines, ML models and RAG systems.
-
-### 2 · Builder: Builder & entrepreneur (2022 – 2026)
-- **?** First paying client in 2022
-- **Numbers:** 3 ventures
-- **Coins (projects):** Livea · AI consulting · Route optimizer · Market data
-- **Ask Arnau:** What have you built on your own? · Why build on the side?
-- **Because you visited Data & AI:** the RAG idea behind the Teams chatbot.
-- **Bonus room, Route Rush:** plan a delivery route by hand, then compare with the optimizer.
-- **Jobs shown:** Livea, AI consulting for SMEs, Carns Romeu & Enna Women.
-- **Takeaway:** builds and ships for real customers, on his own initiative.
-
-### 3 · Tech Sales: Technical sales & go-to-market (2025 – 2026)
-- **?** Aizon → Prosper: from pharma demos to founding Sales Engineering
-- **Coins (stages of a deal, each showing where):** Discovery · Demo · Security review · Back to product
-- **Ask Arnau:** Why sales, as an engineer? · What do you do in a deal?
-- **Because you visited:** Data & AI (answers security and integration questions himself), Builder (listen first, build second).
-- **Bonus room, Objection Handler:** three buyer objections, pick the answer that keeps the deal alive.
-- **Jobs shown:** Aizon (technical sales), Prosper (sales engineering).
-- **Takeaway:** can run a deal end to end: discovery, demo, security review, close.
-
-### 4 · Prosper AI: now (07/2026 – present), the big island
-- **?** $2.1M closed-won, plus $10.6M open pipeline
-- **Numbers:** 1,000+ demos · 47 deals · $2.1M closed-won · 7 of 9 won with a custom demo
-- **Coins (journey, what he built, numbers), six on the big island:** Joined as FDE · Sales Eng #1 · Demo platform · Custom demos · EHR integrations · Revenue
-- **Ask Arnau:** What do you do at Prosper? · What is your best result? · Do you still write code?
-- **Because you visited:** one line for each of the other three islands.
-- **Bonus room, Demo Day:** three discovery answers in 30 seconds and the demo builds itself.
-- **Jobs shown:** Founding Sales Engineer, Forward Deployed Engineer.
-- **Takeaway:** the engineer, builder and seller in one role, with numbers to show for it.
-
-## Build order
-
-1. **This PR:** content file, journal, world map, one readable page per world (the skip view), "read everything".
-2. The playable level on each world page (canvas platformer, keyboard and touch), with **Skip level**.
-3. The four bonus-room mini-games.
-4. The 3D figurine as the character, sound, polish.
+The bonus-room mini-games, and the 3D figurine as the character.

@@ -1,9 +1,9 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { WORLDS, getWorld, nextWorld } from '@/lib/career'
+import { WORLDS, getWorld, otherWorlds } from '@/lib/career'
 import WorldStory from '@/components/play/WorldStory'
-import Journal from '@/components/play/Journal'
+import IslandPanel from '@/components/play/IslandPanel'
 import Coins from '@/components/play/Coins'
 import Level from '@/components/play/Level'
 import Stats from '@/components/play/Stats'
@@ -22,22 +22,25 @@ export function generateMetadata({ params }: { params: { world: string } }): Met
 export default function WorldPage({ params }: { params: { world: string } }) {
   const w = getWorld(params.world)
   if (!w) notFound()
-  const next = nextWorld(w.id)
+  const others = otherWorlds(w.id)
 
   return (
     <div className="pwrap">
       <nav className="pcrumbs" aria-label="Breadcrumb">
-        <Link href="/play">◀ World map</Link>
-        <span>World {w.order} of {WORLDS.length}</span>
+        <Link href="/">◀ World map</Link>
+        <span>Island {w.order} of {WORLDS.length}</span>
       </nav>
 
-      <div className="pgrid">
-        <article className="pworld" style={{ ['--land' as string]: w.colors.land, ['--ground' as string]: w.colors.ground }}>
-          <Level world={w} />
+      <div className="pplay">
+        <Level world={w} />
+        <IslandPanel world={w} />
+      </div>
 
+      <div className="pdetails">
+        <article className="pworld" style={{ ['--land' as string]: w.colors.land, ['--ground' as string]: w.colors.ground }}>
           <header id="details" className="pworld__head" style={{ background: `linear-gradient(${w.colors.sky[0]}, ${w.colors.sky[1]})` }}>
-            <span className="pkicker">WORLD {w.order} · {w.period}</span>
-            <h1>{w.title}</h1>
+            <span className="pkicker">THE DETAILS · {w.period.toUpperCase()}</span>
+            <h2>{w.title}</h2>
             <p>{w.tagline}</p>
             <div className="pblock" role="note">
               <span aria-hidden="true">?</span>
@@ -48,7 +51,7 @@ export default function WorldPage({ params }: { params: { world: string } }) {
           {w.stats && <Stats stats={w.stats} />}
 
           <section aria-labelledby="wins-title">
-            <h2 id="wins-title" className="pkicker">COINS IN THIS WORLD · TAP ONE</h2>
+            <h2 id="wins-title" className="pkicker">COINS ON THIS ISLAND · TAP ONE</h2>
             <Coins wins={w.wins} world={w.id} />
           </section>
 
@@ -74,15 +77,12 @@ export default function WorldPage({ params }: { params: { world: string } }) {
           </section>
 
           <footer className="pworld__foot">
-            <Link href="/play" className="pbtn pbtn--ghost">World map</Link>
-            {next ? (
-              <Link href={`/play/${next.id}`} className="pbtn">Next island: {next.short} ▶</Link>
-            ) : (
-              <Link href="/play#everything" className="pbtn">See everything ▶</Link>
-            )}
+            <Link href="/" className="pbtn pbtn--ghost">World map</Link>
+            {others.map((o) => (
+              <Link key={o.id} href={`/play/${o.id}`} className="pbtn">Tunnel to {o.short} ▶</Link>
+            ))}
           </footer>
         </article>
-        <Journal />
       </div>
     </div>
   )
