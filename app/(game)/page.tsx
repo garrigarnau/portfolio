@@ -21,11 +21,16 @@ export default function Home() {
                   <h3><Link href={`/play/${w.id}`}>{w.short}</Link></h3>
                 </div>
               </header>
-              <dl className="ppanel__list">
+              <ul className="pexpand">
                 {w.summary.map((x) => (
-                  <div key={x.t}><dt>{x.t}</dt><dd>{x.d}</dd></div>
+                  <li key={x.t}>
+                    <details>
+                      <summary><b>{x.t}</b><span>{x.d}</span></summary>
+                      <p>{x.more}</p>
+                    </details>
+                  </li>
                 ))}
-              </dl>
+              </ul>
             </article>
           ))}
           </div>

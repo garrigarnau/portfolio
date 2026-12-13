@@ -31,7 +31,7 @@ export type World = {
   /** One line that sums the world up. Shown on the map and the level-complete card. */
   tagline: string
   /** The island at a glance: short titles with a few words each. Shown beside the level. */
-  summary: { t: string; d: string }[]
+  summary: { t: string; d: string; more: string }[]
   /** What the visitor carries into the next worlds. Shown in the journal. */
   takeaway: string
   /** The headline fact revealed by the "?" block. */
@@ -68,11 +68,11 @@ export const WORLDS: World[] = [
     period: 'Builder + AI',
     tagline: 'What I’m good at, what I like doing, and what I’ve built.',
     summary: [
-      { t: 'Builder', d: 'Livea, AI for small companies, a route optimizer' },
-      { t: 'AI engineer', d: 'RAG systems, explainable ML (thesis 9.6/10)' },
-      { t: 'Technical seller', d: 'Demos, deals, security reviews' },
-      { t: 'Likes', d: 'Customers and code. Build fast, learn fast.' },
-      { t: 'Speaks', d: 'Catalan, Spanish, English, some Portuguese' },
+      { t: 'Builder', d: 'Livea, AI for small companies, a route optimizer', more: 'Livea: AI ticketing on WhatsApp for property managers. For small companies: an HR chatbot on Teams, AI email triage and document extraction (70% less manual entry). A route optimizer for my first client.' },
+      { t: 'AI engineer', d: 'RAG systems, explainable ML (thesis 9.6/10)', more: 'RAG systems and production optimization for pharma at Aizon. Thesis: an explainable model that predicts pharma batch yield, beat XGBoost, graded 9.6/10.' },
+      { t: 'Technical seller', d: 'Demos, deals, security reviews', more: 'Demos for pharma at Aizon. At Prosper: technical lead on 47 deals, RFPs, security and HIPAA questionnaires.' },
+      { t: 'Likes', d: 'Customers and code. Build fast, learn fast.', more: 'Sitting between customers and engineering: find the real problem, then ship something fast to solve it.' },
+      { t: 'Speaks', d: 'Catalan, Spanish, English, some Portuguese', more: 'Catalan and Spanish (native), English (professional), Portuguese (A2).' },
     ],
     takeaway: 'A builder who works with AI and likes being between customers and code.',
     headline: { label: 'I build things with AI', text: 'And then I sell them' },
@@ -120,12 +120,12 @@ export const WORLDS: World[] = [
     period: '2022 → 2026',
     tagline: 'From a data engineering degree to Prosper AI.',
     summary: [
-      { t: '2022 · UAB', d: 'B.S. Data Engineering' },
-      { t: '2022–23 · Freelance', d: 'Route optimizer, market data' },
-      { t: '2024 · Lawwwing', d: 'Data pipelines intern' },
-      { t: '2025–26 · Aizon AI', d: 'AI engineer + technical sales' },
-      { t: '2026 · Thesis', d: 'Explainable ML, 9.6/10' },
-      { t: '2026 · Prosper AI', d: 'Founding Sales Engineer' },
+      { t: '2022 · UAB', d: 'B.S. Data Engineering', more: 'B.S. Data Engineering at Universitat Autònoma de Barcelona, 2022–2026: databases, cloud, big data, machine learning.' },
+      { t: '2022–23 · Freelance', d: 'Route optimizer, market data', more: 'A delivery route optimizer for Carns Romeu (Python, Java, Google Cloud, Maps API) and market data automation for Enna Women.' },
+      { t: '2024 · Lawwwing', d: 'Data pipelines intern', more: 'Python and SQL pipelines for lead generation: web scraping, PDF parsing, scheduled jobs on VMs.' },
+      { t: '2025–26 · Aizon AI', d: 'AI engineer + technical sales', more: 'Technical sales, demos and demo tools for pharma clients, plus AI for production optimization and RAG.' },
+      { t: '2026 · Thesis', d: 'Explainable ML, 9.6/10', more: 'Explainable ML for pharma root cause analysis, with Aizon: 15.6% less error than the baseline, beat XGBoost, about $5M a year in yield found.' },
+      { t: '2026 · Prosper AI', d: 'Founding Sales Engineer', more: 'Joined as Forward Deployed Engineer in July 2026, Founding Sales Engineer since September.' },
     ],
     takeaway: 'Data engineering first, then AI, then selling it: each step built on the last.',
     headline: { label: 'Thesis graded 9.6/10', text: 'Explainable ML, with Aizon AI' },
@@ -177,10 +177,10 @@ export const WORLDS: World[] = [
     period: 'Latest · 2026',
     tagline: 'Founding Sales Engineer at a voice AI company for healthcare.',
     summary: [
-      { t: 'Role', d: 'Founding Sales Engineer, joined as FDE' },
-      { t: 'Built', d: 'Demo platform, 60+ custom demos, EHR integrations' },
-      { t: 'Results', d: '1,000+ demos · 47 deals · $2.1M won' },
-      { t: 'In deals', d: 'RFPs, security, HIPAA' },
+      { t: 'Role', d: 'Founding Sales Engineer, joined as FDE', more: 'Forward Deployed Engineer from July 2026, then founded the Sales Engineering function in September.' },
+      { t: 'Built', d: 'Demo platform, 60+ custom demos, EHR integrations', more: 'The demo platform 12+ AEs use (voice agents for each specialty and EHR), 60+ custom demos, and production EHR integrations: athenaOne, ModMed, eClinicalWorks, gGastro.' },
+      { t: 'Results', d: '1,000+ demos · 47 deals · $2.1M won', more: '1,000+ live demos, 47 deals supported, 13 closed-won worth $2.1M, plus $10.6M in open pipeline.' },
+      { t: 'In deals', d: 'RFPs, security, HIPAA', more: 'Technical point of contact: RFPs, security questionnaires, integrations, data handling and HIPAA. Recurring buyer needs became product features.' },
     ],
     takeaway: 'Today: the engineer, builder and seller in one role, with numbers to show for it.',
     headline: { label: '$2.1M closed-won', text: '13 deals, plus $10.6M in pipeline' },
