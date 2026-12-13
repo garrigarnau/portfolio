@@ -1,9 +1,7 @@
 import type { Metadata, Viewport } from 'next'
 import { Archivo } from 'next/font/google'
 import './globals.css'
-import Navigation from '@/components/Navigation'
 import SkipLink from '@/components/SkipLink'
-import SiteScripts from '@/components/SiteScripts'
 
 const archivo = Archivo({
   subsets: ['latin'],
@@ -83,11 +81,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd).replace(/</g, '\\u003c') }}
         />
         <SkipLink />
-        <Navigation />
-        <main id="main">
-          {children}
-        </main>
-        <SiteScripts />
+        {children}
       </body>
     </html>
   )
