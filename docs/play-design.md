@@ -35,7 +35,7 @@ The map suggests the next island in story order: Data & AI → Builder → Tech 
 
 1. **Title card** in the background: world name and period.
 2. **Signpost "Ask Arnau"** at the start: 2–3 questions to pick from. Answers are fixed text.
-3. **Four coins = four wins**, each a real result. Picking one up shows its detail and adds it to the journal.
+3. **Coins** with a short, general label. Picking one up opens a popup with the specific fact (and a number with its context when there is one), and adds it to the journal.
 4. **One "?" block** with the world's headline fact.
 5. **One bug** to jump on (flavour only, no lives).
 6. **Arcade cabinet** at the end: the bonus room mini-game (optional, about 30 seconds).
@@ -44,16 +44,18 @@ The map suggests the next island in story order: Data & AI → Builder → Tech 
 ## The four islands
 
 ### 1 · Data & AI: Data Engineer with an AI background (2022 – 2026)
-- **?** B.S. Data Engineering, UAB
-- **Wins:** Thesis 9.6/10 · −15.6% error vs baseline · ~$5M/yr yield found · RAG at Aizon
+- **?** Thesis graded 9.6/10
+- **Numbers:** 9.6/10 thesis · 15.6% less error predicting batch yield · ~$5M/yr yield to recover
+- **Coins (the path, and what he did at each step):** Degree (data foundations) · Lawwwing (data pipelines) · Aizon AI (AI in production) · Thesis (explainable ML)
 - **Ask Arnau:** What kind of engineer are you? · What was your thesis about? · What did you do before Aizon?
 - **Bonus room, Root Cause:** a plant lost 8% of its yield; guess the driver, then see the model's ranking.
 - **Jobs shown:** UAB, thesis with Aizon, Aizon (AI engineering), Lawwwing.
 - **Takeaway:** an engineer first: data pipelines, ML models and RAG systems.
 
 ### 2 · Builder: Builder & entrepreneur (2022 – 2026)
-- **?** First client in 2022: a route optimizer, live on Google Cloud
-- **Wins:** Route optimizer · HR bot on Teams · −70% data entry · Livea shipped
+- **?** First paying client in 2022
+- **Numbers:** 3 ventures · −70% manual data entry
+- **Coins (projects):** Livea · AI consulting · Route optimizer · Market data
 - **Ask Arnau:** What have you built on your own? · Why build on the side?
 - **Because you visited Data & AI:** the RAG idea behind the Teams chatbot.
 - **Bonus room, Route Rush:** plan a delivery route by hand, then compare with the optimizer.
@@ -61,8 +63,8 @@ The map suggests the next island in story order: Data & AI → Builder → Tech 
 - **Takeaway:** builds and ships for real customers, on his own initiative.
 
 ### 3 · Tech Sales: Technical sales & go-to-market (2025 – 2026)
-- **?** Founded Sales Engineering at Prosper AI
-- **Wins:** Pharma demos · RFPs + HIPAA · Needs → product · Sales Eng #1
+- **?** Aizon → Prosper: from pharma demos to founding Sales Engineering
+- **Coins (stages of a deal, each showing where):** Discovery · Demo · Security review · Back to product
 - **Ask Arnau:** Why sales, as an engineer? · What do you do in a deal?
 - **Because you visited:** Data & AI (answers security and integration questions himself), Builder (listen first, build second).
 - **Bonus room, Objection Handler:** three buyer objections, pick the answer that keeps the deal alive.
@@ -70,8 +72,9 @@ The map suggests the next island in story order: Data & AI → Builder → Tech 
 - **Takeaway:** can run a deal end to end: discovery, demo, security review, close.
 
 ### 4 · Prosper AI: now (07/2026 – present), the big island
-- **?** $10.6M open pipeline, on top of $2.1M closed-won
-- **Wins:** 1,000+ demos · 47 deals · $2.1M closed-won · 7/9 won with a custom demo
+- **?** $2.1M closed-won, plus $10.6M open pipeline
+- **Numbers:** 1,000+ demos · 47 deals · $2.1M closed-won · 7 of 9 won with a custom demo
+- **Coins (journey, what he built, numbers), six on the big island:** Joined as FDE · Sales Eng #1 · Demo platform · Custom demos · EHR integrations · Revenue
 - **Ask Arnau:** What do you do at Prosper? · What is your best result? · Do you still write code?
 - **Because you visited:** one line for each of the other three islands.
 - **Bonus room, Demo Day:** three discovery answers in 30 seconds and the demo builds itself.

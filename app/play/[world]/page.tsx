@@ -4,6 +4,8 @@ import { notFound } from 'next/navigation'
 import { WORLDS, getWorld, nextWorld } from '@/lib/career'
 import WorldStory from '@/components/play/WorldStory'
 import Journal from '@/components/play/Journal'
+import Coins from '@/components/play/Coins'
+import Stats from '@/components/play/Stats'
 
 export function generateStaticParams() {
   return WORLDS.map((w) => ({ world: w.id }))
@@ -41,13 +43,11 @@ export default function WorldPage({ params }: { params: { world: string } }) {
             </div>
           </header>
 
+          {w.stats && <Stats stats={w.stats} />}
+
           <section aria-labelledby="wins-title">
-            <h2 id="wins-title" className="pkicker">WINS IN THIS WORLD</h2>
-            <ul className="pwins">
-              {w.wins.map((win) => (
-                <li key={win.id}><strong>{win.label}</strong><span>{win.detail}</span></li>
-              ))}
-            </ul>
+            <h2 id="wins-title" className="pkicker">COINS IN THIS WORLD · TAP ONE</h2>
+            <Coins wins={w.wins} world={w.id} />
           </section>
 
           <WorldStory world={w} />

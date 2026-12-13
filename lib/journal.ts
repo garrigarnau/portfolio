@@ -9,7 +9,7 @@ import type { WorldId } from '@/lib/career'
 
 export type JournalState = { visited: WorldId[]; wins: string[]; skipped: WorldId[] }
 
-const KEY = 'play-journal-v1'
+const KEY = 'play-journal-v2'
 const EVENT = 'play-journal-change'
 const EMPTY: JournalState = { visited: [], wins: [], skipped: [] }
 
