@@ -24,7 +24,7 @@ const TALL: Layout = {
   isles: { who: { x: 150, y: 235, rx: 118, ry: 56 }, career: { x: 245, y: 455, rx: 138, ry: 60 }, prosper: { x: 195, y: 668, rx: 158, ry: 72 } },
   bridges: [[178, 289, 214, 397], [222, 513, 206, 598]],
 }
-const STEPS = ['UAB', 'FREELANCE', 'LAWWWING', 'AIZON', 'PROSPER']
+const STEPS = ['UAB', 'LAWWWING', 'AIZON', 'PROJECTS', 'PROSPER']
 const waves = (l: Layout) => Array.from({ length: 22 }, (_, k) => ({ x: ((k * 97) % (l.w - 30)) + 10, y: ((k * 61) % (l.h - 30)) + 12 }))
 
 export default function HomeMap() {
