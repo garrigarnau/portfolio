@@ -24,7 +24,7 @@ export default function PlayHome() {
           <p>The same facts the game reveals, in reading order.</p>
         </div>
         {WORLDS.map((w) => (
-          <article key={w.id} className="pall__world">
+          <article key={w.id} className="pall__world" style={{ ['--land' as string]: w.colors.land }}>
             <header>
               <b style={{ background: w.colors.land }}>{w.order}</b>
               <div>
