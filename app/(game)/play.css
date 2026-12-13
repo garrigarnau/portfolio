@@ -313,3 +313,5 @@
 .pmore summary::-webkit-details-marker{display:none}
 .pmore[open] summary{margin-bottom:18px}
 .pall__world .ppanel__list{max-width:620px}
+.pall__grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;align-items:start}
+.pall__grid .pall__world{margin:var(--px)}
