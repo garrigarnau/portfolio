@@ -13,7 +13,7 @@ export default function Work() {
 
           <article className="work__panel">
             <div className="work__meta">
-              <span className="work__period">Sep 2026 - Present</span>
+              <span className="work__period">Jul 2026 - Present</span>
             </div>
             <div className="work__header">
               <div className="work__heading">
@@ -28,15 +28,15 @@ export default function Work() {
                 <img className="work__logo" src="/logos/prosper.svg" alt="Prosper AI logo" width={120} height={38} loading="lazy" />
               </div>
             </div>
-            <p className="work__desc">Founded and built the Sales Engineering function, with a repeatable demo process supporting 10 AEs at about four demos a day. Supported $1.5M in deal value through product demos, with $500K sold and progressing, and delivered 60+ custom demos tailored to specific customer requirements. Opened a median of two new product capabilities per week to close platform gaps, and originated two product paths that are now fully productized, generating over $300K in sales to date.</p>
+            <p className="work__desc">Joined as a Forward Deployed Engineer in July 2026 and founded the Sales Engineering function in September. Built and own the demo platform where 12+ Account Executives have run 1,000+ live demos, with voice agents for each specialty and EHR covering the whole patient journey. Supported 47 deals: 13 closed-won worth $2.1M, plus $10.6M in open pipeline. Built 60+ custom demos for needs the product did not yet cover, and won 7 of the 9 closed deals that had one. Technical point of contact on RFPs, security questionnaires and HIPAA questions, and wrote production code for EHR integrations (athenaOne, ModMed, eClinicalWorks, gGastro). Turned recurring prospect needs into capabilities that are now fully productized.</p>
             <ul className="work__tech">
-              <li>Sales Engineering</li><li>Custom Demos</li><li>Product Engineering</li><li>AI</li>
+              <li>Sales Engineering</li><li>Voice AI Agents</li><li>Custom Demos</li><li>EHR Integrations</li><li>HIPAA</li><li>RFPs</li>
             </ul>
           </article>
 
           <article className="work__panel">
             <div className="work__meta">
-              <span className="work__period">Jan 2025 - Present</span>
+              <span className="work__period">Jan 2025 - Jun 2026</span>
             </div>
             <div className="work__header">
               <div className="work__heading">
@@ -90,6 +90,18 @@ export default function Work() {
             <p className="work__desc">Developed Python and SQL systems for lead generation and market analysis, including web scraping, PDF parsing and automated cron jobs on VMs.</p>
             <ul className="work__tech">
               <li>Python</li><li>SQL</li><li>Web Scraping</li><li>PDF Parsing</li><li>Cron Jobs</li><li>VMs</li>
+            </ul>
+          </article>
+
+          <article className="work__panel">
+            <div className="work__meta">
+              <span className="work__period">Nov 2022 - Jun 2023</span>
+            </div>
+            <h3 className="work__role">Freelance Projects</h3>
+            <p className="work__org">Carns Romeu S.L. &amp; Enna Women</p>
+            <p className="work__desc">Built and deployed a route optimization model for logistics. Automated market data collection, aggregation and visualization with privacy compliance.</p>
+            <ul className="work__tech">
+              <li>Python</li><li>Java</li><li>Google Cloud</li><li>Google Maps API</li><li>Optimization</li>
             </ul>
           </article>
 

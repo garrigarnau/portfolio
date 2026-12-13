@@ -57,7 +57,7 @@ const personJsonLd = {
   worksFor: { '@type': 'Organization', name: 'Prosper AI', url: 'https://www.getprosper.ai' },
   alumniOf: { '@type': 'CollegeOrUniversity', name: 'Universitat Autònoma de Barcelona' },
   address: { '@type': 'PostalAddress', addressLocality: 'Barcelona', addressCountry: 'ES' },
-  knowsAbout: ['Data engineering', 'Sales engineering', 'AI agents', 'Python', 'SQL', 'React'],
+  knowsAbout: ['Data engineering', 'Sales engineering', 'Voice AI agents', 'EHR integrations', 'RAG', 'Python', 'SQL', 'React'],
   knowsLanguage: ['ca', 'es', 'en', 'pt'],
   sameAs: [
     'https://github.com/garrigarnau',
