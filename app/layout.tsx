@@ -12,9 +12,9 @@ const archivo = Archivo({
 })
 
 const SITE = 'https://arnaugarriga.com'
-const TITLE = 'Arnau Garriga Torné · Data Engineer & Founding Sales Engineer'
+const TITLE = 'Arnau Garriga Torné · Data Engineer · Founding GTM & Growth Engineer'
 const DESCRIPTION =
-  'Portfolio of Arnau Garriga Torné, Data Engineer and Founding Sales Engineer at Prosper AI in Barcelona. Work experience, side projects like Satellite Tracker, and contact.'
+  'Portfolio of Arnau Garriga Torné, Data Engineer and Founding GTM & Growth Engineer at Prosper AI in Barcelona. Work experience, side projects like Satellite Tracker, and contact.'
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
     locale: 'en_US',
     firstName: 'Arnau',
     lastName: 'Garriga Torné',
-    images: [{ url: '/og.png', width: 1200, height: 630, alt: 'Arnau Garriga Torné, Data Engineer and Founding Sales Engineer' }],
+    images: [{ url: '/og.png', width: 1200, height: 630, alt: 'Arnau Garriga Torné, Data Engineer and Founding GTM & Growth Engineer' }],
   },
   twitter: {
     card: 'summary_large_image',
@@ -52,7 +52,7 @@ const personJsonLd = {
   alternateName: ['Arnau Garriga', 'Arnau Garriga Torne'],
   url: SITE,
   image: `${SITE}/og.png`,
-  jobTitle: 'Founding Sales Engineer',
+  jobTitle: 'Founding GTM & Growth Engineer',
   worksFor: { '@type': 'Organization', name: 'Prosper AI', url: 'https://www.getprosper.ai' },
   alumniOf: { '@type': 'CollegeOrUniversity', name: 'Universitat Autònoma de Barcelona' },
   address: { '@type': 'PostalAddress', addressLocality: 'Barcelona', addressCountry: 'ES' },

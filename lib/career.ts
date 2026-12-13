@@ -49,7 +49,7 @@ export type World = {
 
 export const PROFILE = {
   name: 'Arnau Garriga Torné',
-  role: 'Founding Sales Engineer at Prosper AI',
+  role: 'Founding GTM & Growth Engineer at Prosper AI',
   location: 'Barcelona, Spain',
   email: 'arnaugarrigatorne@gmail.com',
   linkedin: 'https://www.linkedin.com/in/arnau-garriga-696991163',
@@ -58,7 +58,7 @@ export const PROFILE = {
   thesis: '/Arnau_Garriga_Torne_Thesis.pdf',
   letter: '/Arnau_Garriga_Torne_Recommendation_Amstro.pdf',
   oneLiner: 'A builder who works with AI, and sells what he builds.',
-  roles: 'Founding Sales Engineer · Data Engineer · Builder',
+  roles: 'Founding GTM & Growth Engineer · Data Engineer · Builder',
 }
 
 export const WORLDS: World[] = [
@@ -127,7 +127,7 @@ export const WORLDS: World[] = [
       { t: '2025–26 · Aizon AI', d: 'AI engineer + technical sales', more: 'Technical sales, demos and demo tools for pharma clients, plus AI for production optimization and RAG.' },
       { t: '2025–26 · Side projects', d: 'Livea, AI for small companies', more: 'Livea: AI ticketing on WhatsApp for property managers. For small companies: an HR chatbot on Teams, AI email triage and document extraction (70% less manual entry).', link: { label: 'Recommendation letter from Amstro (PDF)', href: '/Arnau_Garriga_Torne_Recommendation_Amstro.pdf' } },
       { t: '2026 · Thesis', d: 'Explainable ML, 9.6/10', more: 'Explainable ML for pharma root cause analysis, with Aizon: 15.6% less error than the baseline, beat XGBoost, about $5M a year in yield found.', link: { label: 'Read the thesis (PDF)', href: '/Arnau_Garriga_Torne_Thesis.pdf' } },
-      { t: '2026 · Prosper AI', d: 'Founding Sales Engineer', more: 'Joined as Forward Deployed Engineer in July 2026, Founding Sales Engineer since September.' },
+      { t: '2026 · Prosper AI', d: 'Founding GTM & Growth Engineer', more: 'Joined as Forward Deployed Engineer in July 2026, Founding GTM & Growth Engineer since September.' },
     ],
     takeaway: 'Data engineering first, then AI, then selling it: each step built on the last.',
     headline: { label: 'Thesis graded 9.6/10', text: 'Explainable ML, with Aizon AI' },
@@ -179,9 +179,9 @@ export const WORLDS: World[] = [
     short: 'Prosper AI',
     title: 'Prosper AI, now',
     period: 'Latest · 2026',
-    tagline: 'Founding Sales Engineer at a voice AI company for healthcare.',
+    tagline: 'Founding GTM & Growth Engineer at a voice AI company for healthcare.',
     summary: [
-      { t: 'Role', d: 'Founding Sales Engineer, joined as FDE', more: 'Forward Deployed Engineer from July 2026, then founded the Sales Engineering function in September.' },
+      { t: 'Role', d: 'Founding GTM & Growth Engineer, joined as FDE', more: 'Forward Deployed Engineer from July 2026, then founded the Sales Engineering function in September.' },
       { t: 'Built', d: 'Demo platform, 39 custom demos, EHR integrations', more: 'The demo platform 12+ AEs use (voice agents for each specialty and EHR), 39 custom demos, and production EHR integrations: athenaOne, ModMed, eClinicalWorks, gGastro.' },
       { t: 'Results', d: '1,000+ demos · 49 deals · $15.1M supported', more: '1,000+ live demos, and 49 deals worth $15.1M supported as the technical lead.' },
       { t: 'In deals', d: 'RFPs, security, HIPAA', more: 'Technical point of contact: RFPs, security questionnaires, integrations, data handling and HIPAA. Recurring buyer needs became product features.' },
@@ -196,8 +196,8 @@ export const WORLDS: World[] = [
     wins: [
       { id: 'fde', label: 'Joined as FDE', tag: 'The journey', period: '07/2026',
         detail: 'Joined Prosper AI, voice AI for healthcare.' },
-      { id: 'founded', label: 'Sales Eng #1', tag: 'The journey', period: '09/2026',
-        detail: 'Founded Sales Engineering two months later.' },
+      { id: 'founded', label: 'Founding GTM', tag: 'The journey', period: '09/2026',
+        detail: 'Founded Sales Engineering two months later, now Founding GTM & Growth Engineer.' },
       { id: 'platform', label: 'Demo platform', tag: 'What I built', period: '2026',
         detail: 'The demo platform the whole sales team uses.',
         stat: { value: '1,000+', context: 'live demos by 12+ Account Executives' } },
@@ -211,7 +211,7 @@ export const WORLDS: World[] = [
         stat: { value: '$15.1M', context: 'in deals supported (49 deals)' } },
     ],
     entries: [
-      { org: 'Prosper AI · AI voice agents for healthcare', role: 'Founding Sales Engineer', period: '09/2026 – present',
+      { org: 'Prosper AI · AI voice agents for healthcare', role: 'Founding GTM & Growth Engineer', period: '09/2026 – present',
         points: [
           'Built and owns the demo platform where 12+ Account Executives have run 1,000+ live demos: voice agents for each specialty and EHR, across the whole patient journey.',
           'Founded the Sales Engineering function: built the voice agents and turned each new product into a demo flow.',
@@ -224,7 +224,7 @@ export const WORLDS: World[] = [
         points: ['Joined as a Forward Deployed Engineer before founding the Sales Engineering function.'] },
     ],
     questions: [
-      { q: 'What do you do at Prosper?', a: 'Founding Sales Engineer: I build the demos and lead the technical side of deals.' },
+      { q: 'What do you do at Prosper?', a: 'Founding GTM & Growth Engineer: I build the demos and lead the technical side of deals.' },
       { q: 'What is your best result?', a: '$15.1M in deals supported and 39 custom demos.' },
       { q: 'Do you still write code?', a: 'Yes, EHR integrations in production.' },
     ],
