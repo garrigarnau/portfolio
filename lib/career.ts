@@ -5,7 +5,20 @@
 export type WorldId = 'data' | 'builder' | 'sales' | 'prosper'
 export type MiniGameId = 'root-cause' | 'route-rush' | 'objection-handler' | 'demo-day'
 
-export type Win = { id: string; label: string; detail: string }
+/** A coin. The label stays general; the popup gives the specific fact. */
+export type Win = {
+  id: string
+  /** Short, general label shown on the coin (a place, a stage, a thing built). */
+  label: string
+  /** What it shows about Arnau, shown above the popup title. */
+  tag: string
+  period: string
+  /** The specific fact, in plain words. */
+  detail: string
+  /** Optional number with the context it needs to make sense. */
+  stat?: { value: string; context: string }
+}
+export type Stat = { value: string; label: string; context: string }
 export type Entry = { org: string; role: string; period: string; points: string[] }
 export type Question = { q: string; a: string }
 
@@ -22,6 +35,8 @@ export type World = {
   /** The headline fact revealed by the "?" block. */
   headline: { label: string; text: string }
   wins: Win[]
+  /** Headline numbers for the worlds that matter most, each with its context. */
+  stats?: Stat[]
   entries: Entry[]
   questions: Question[]
   /** Lines that only appear once the visitor has been to that other world, so context builds up. */
@@ -50,12 +65,22 @@ export const WORLDS: World[] = [
     period: '2022 – 2026',
     tagline: 'The foundation: data pipelines, machine learning and RAG.',
     takeaway: 'An engineer first: data pipelines, ML models and RAG systems.',
-    headline: { label: 'B.S. Data Engineering', text: 'Universitat Autònoma de Barcelona, 2022 – 2026' },
+    headline: { label: 'Thesis graded 9.6/10', text: 'Explainable machine learning for pharma manufacturing, with Aizon AI' },
+    stats: [
+      { value: '9.6/10', label: 'Thesis grade', context: 'Bachelor’s thesis at UAB, done with Aizon AI' },
+      { value: '15.6%', label: 'Less prediction error', context: 'Predicting pharma batch yield, vs the baseline model. It also beat XGBoost.' },
+      { value: '~$5M/yr', label: 'Yield to recover', context: 'Estimated yearly gains the model found for a pharma plant (up to $26.8M)' },
+    ],
     wins: [
-      { id: 'thesis', label: 'Thesis 9.6/10', detail: 'Interpretable ML for root cause analysis, with Aizon AI.' },
-      { id: 'error', label: '−15.6% error', detail: 'Explainable Boosting Machine vs baseline, and it beat XGBoost.' },
-      { id: 'yield', label: '~$5M/yr yield', detail: 'Estimated yearly yield gains found in pharma manufacturing (up to $26.8M).' },
-      { id: 'rag', label: 'RAG at Aizon', detail: 'Retrieval-Augmented Generation and production optimization tools.' },
+      { id: 'degree', label: 'Degree', tag: 'Data foundations', period: '2022 – 2026',
+        detail: 'B.S. in Data Engineering at Universitat Autònoma de Barcelona: databases, parallel programming, cloud, big data, statistics, machine learning and deep learning.' },
+      { id: 'lawwwing', label: 'Lawwwing', tag: 'Data pipelines', period: '2024',
+        detail: 'Built Python and SQL systems that found sales leads and analyzed the market on their own: web scrapers, PDF parsing and scheduled jobs on virtual machines.' },
+      { id: 'aizon', label: 'Aizon AI', tag: 'AI in production', period: '2025 – 2026',
+        detail: 'AI engineer for pharma clients: production optimization, automation tools and RAG systems, AI that answers from a company’s own documents.' },
+      { id: 'thesis', label: 'Thesis', tag: 'Explainable ML', period: '2026',
+        detail: 'Built a model that predicts how much of a pharma batch will be usable, and shows why yield drops so plant engineers can act on it. It beat the baseline model and XGBoost.',
+        stat: { value: '~$5M/yr', context: 'estimated yield gains found, graded 9.6/10' } },
     ],
     entries: [
       {
@@ -119,12 +144,21 @@ export const WORLDS: World[] = [
     period: '2022 – 2026',
     tagline: 'Side projects and paying clients since 2022.',
     takeaway: 'Builds and ships for real customers, on his own initiative.',
-    headline: { label: 'First client in 2022', text: 'A delivery route optimizer, live on Google Cloud' },
+    headline: { label: 'First paying client in 2022', text: 'Three ventures since: freelance, AI consulting and Livea' },
+    stats: [
+      { value: '3', label: 'Ventures', context: 'Freelance clients, AI consulting for SMEs, and Livea' },
+      { value: '−70%', label: 'Manual data entry', context: 'With a document extraction pipeline built for an SME client' },
+    ],
     wins: [
-      { id: 'route', label: 'Route optimizer', detail: 'Logistics routing for Carns Romeu with Python, Java and the Google Maps API.' },
-      { id: 'teams', label: 'HR bot on Teams', detail: 'A RAG chatbot for an SME’s HR questions inside Microsoft Teams.' },
-      { id: 'extract', label: '−70% data entry', detail: 'A document extraction pipeline that cut manual entry by 70%.' },
-      { id: 'livea', label: 'Livea shipped', detail: 'AI ticketing for property managers, over WhatsApp.' },
+      { id: 'livea', label: 'Livea', tag: 'Own product', period: '2025 – 2026',
+        detail: 'AI ticketing for property managers. Tenants write on WhatsApp and an AI agent sorts, answers and files the ticket. Built end to end: React, Nest.js, FastAPI, LangChain.' },
+      { id: 'consulting', label: 'AI consulting', tag: 'AI for small companies', period: '2025 – 2026',
+        detail: 'Brought AI into SMEs’ daily work: an HR chatbot inside Microsoft Teams, an email platform where AI decides what to do with each message, and document extraction.',
+        stat: { value: '−70%', context: 'manual data entry with the extraction pipeline' } },
+      { id: 'route', label: 'Route optimizer', tag: 'First client', period: '2022 – 2023',
+        detail: 'Delivery route planning for Carns Romeu, a meat distributor, using Python, Java and Google Maps data, running on Google Cloud.' },
+      { id: 'market', label: 'Market data', tag: 'Automation', period: '2022 – 2023',
+        detail: 'For Enna Women: automated collection, aggregation and charts of market data, with privacy compliance built in.' },
     ],
     entries: [
       {
@@ -183,12 +217,16 @@ export const WORLDS: World[] = [
     period: '2025 – 2026',
     tagline: 'Between the buyer and the engineers, speaking both languages.',
     takeaway: 'Can run a deal end to end: discovery, demo, security review, close.',
-    headline: { label: 'Founded Sales Engineering', text: 'Built the function from zero at Prosper AI' },
+    headline: { label: 'Aizon → Prosper', text: 'From pharma demos to founding Sales Engineering in healthcare' },
     wins: [
-      { id: 'pharma', label: 'Pharma demos', detail: 'Technical sales and demos for pharmaceutical clients at Aizon.' },
-      { id: 'rfp', label: 'RFPs + HIPAA', detail: 'RFPs, security and technical questionnaires, HIPAA questions.' },
-      { id: 'needs', label: 'Needs → product', detail: 'Turned recurring buyer needs into fully productized capabilities.' },
-      { id: 'founded', label: 'Sales Eng #1', detail: 'Founded the Sales Engineering function at Prosper AI.' },
+      { id: 'discovery', label: 'Discovery', tag: 'Deal stage 1', period: 'Aizon → Prosper',
+        detail: 'Find the real problem before showing anything. At Aizon with pharma plants, at Prosper with healthcare practices.' },
+      { id: 'demo', label: 'Demo', tag: 'Deal stage 2', period: 'Aizon → Prosper',
+        detail: 'At Aizon: product demos and demo tools for pharma clients. At Prosper: a demo flow for every new product, and custom demos for what the product can’t do yet.' },
+      { id: 'security', label: 'Security review', tag: 'Deal stage 3', period: 'Prosper',
+        detail: 'The technical point of contact: RFPs, security and technical questionnaires, integrations, data handling and HIPAA questions, answered himself.' },
+      { id: 'product', label: 'Back to product', tag: 'Deal stage 4', period: 'Prosper',
+        detail: 'What buyers keep asking for goes back to product. Several of those requests are now full product features that opened new ways to sell.' },
     ],
     entries: [
       {
@@ -237,12 +275,29 @@ export const WORLDS: World[] = [
     period: '07/2026 – present',
     tagline: 'Founding Sales Engineer. Everything from the other worlds, in one job.',
     takeaway: 'Today: the engineer, builder and seller in one role, with numbers to show for it.',
-    headline: { label: '$10.6M open pipeline', text: 'On top of 13 closed-won deals worth $2.1M' },
+    headline: { label: '$2.1M closed-won', text: '13 deals won as the technical lead, plus $10.6M in open pipeline' },
+    stats: [
+      { value: '1,000+', label: 'Live demos', context: 'Run by 12+ Account Executives on the platform he built' },
+      { value: '47', label: 'Deals supported', context: 'As the technical point of contact' },
+      { value: '$2.1M', label: 'Closed-won', context: '13 deals, plus $10.6M still open' },
+      { value: '7 of 9', label: 'Won with a custom demo', context: 'Closed deals where he built one, out of 60+ custom demos' },
+    ],
     wins: [
-      { id: 'demos', label: '1,000+ demos', detail: 'Live demos run by 12+ Account Executives on the platform Arnau built and owns.' },
-      { id: 'deals', label: '47 deals', detail: 'Deals supported as the technical point of contact.' },
-      { id: 'won', label: '$2.1M closed-won', detail: '13 closed-won deals, plus $10.6M in open pipeline.' },
-      { id: 'custom', label: '7/9 won w/ demo', detail: '60+ custom demos built for needs the product did not cover yet. 7 of 9 closed deals with one were won.' },
+      { id: 'fde', label: 'Joined as FDE', tag: 'The journey', period: '07/2026',
+        detail: 'Started at Prosper AI, a voice AI company for healthcare, as a Forward Deployed Engineer.' },
+      { id: 'founded', label: 'Sales Eng #1', tag: 'The journey', period: '09/2026',
+        detail: 'Two months later, founded the Sales Engineering function and became Founding Sales Engineer.' },
+      { id: 'platform', label: 'Demo platform', tag: 'What he built', period: '2026',
+        detail: 'Built and owns the platform the whole sales team demos on: voice agents for each specialty and EHR that cover the patient journey, from scheduling and intake to referrals, billing and follow-up.',
+        stat: { value: '1,000+', context: 'live demos by 12+ Account Executives' } },
+      { id: 'custom', label: 'Custom demos', tag: 'What he built', period: '2026',
+        detail: 'Builds a demo of whatever a buyer needs, even when the product can’t do it yet.',
+        stat: { value: '7 of 9', context: 'closed deals with a custom demo were won (60+ built)' } },
+      { id: 'ehr', label: 'EHR integrations', tag: 'What he built', period: '2026',
+        detail: 'Production code for athenaOne, ModMed, eClinicalWorks and gGastro, so what a buyer sees in the demo is what they get after signing.' },
+      { id: 'revenue', label: 'Revenue', tag: 'The numbers', period: '2026',
+        detail: 'Technical lead on 47 deals: 13 closed-won, plus a large open pipeline.',
+        stat: { value: '$2.1M', context: 'closed-won, plus $10.6M open pipeline' } },
     ],
     entries: [
       {

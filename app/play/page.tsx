@@ -2,6 +2,7 @@ import Link from 'next/link'
 import { PROFILE, WORLDS } from '@/lib/career'
 import WorldMap from '@/components/play/WorldMap'
 import Journal from '@/components/play/Journal'
+import Stats from '@/components/play/Stats'
 
 export default function PlayHome() {
   return (
@@ -33,9 +34,10 @@ export default function PlayHome() {
               </div>
               <span className="pall__period">{w.period}</span>
             </header>
-            <ul className="pwins">
+            {w.stats && <Stats stats={w.stats} />}
+            <ul className="pfacts">
               {w.wins.map((win) => (
-                <li key={win.id}><strong>{win.label}</strong><span>{win.detail}</span></li>
+                <li key={win.id}><strong>{win.label}</strong> <em>{win.tag} · {win.period}</em> {win.detail}{win.stat ? ` (${win.stat.value} ${win.stat.context})` : ''}</li>
               ))}
             </ul>
           </article>
