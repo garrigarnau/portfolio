@@ -8,7 +8,7 @@ import { useJournal, winKey } from '@/lib/journal'
 export default function IslandPanel({ world }: { world: World }) {
   const j = useJournal()
   return (
-    <aside className="ppanel" aria-label={`${world.short} at a glance`} style={{ ['--land' as string]: world.colors.land }}>
+    <aside id="glance" className="ppanel" aria-label={`${world.short} at a glance`} style={{ ['--land' as string]: world.colors.land }}>
       <span className="pkicker">ISLAND {world.order}</span>
       <h1>{world.short}</h1>
       <dl className="ppanel__list">

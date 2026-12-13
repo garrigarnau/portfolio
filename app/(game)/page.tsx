@@ -1,7 +1,6 @@
 import Link from 'next/link'
 import { PROFILE, WORLDS } from '@/lib/career'
 import HomeMap from '@/components/play/HomeMap'
-import Stats from '@/components/play/Stats'
 
 // Homepage: the world map fills the first screen. Scrolling down (or "Read everything") gives every fact as text.
 export default function Home() {
@@ -13,7 +12,7 @@ export default function Home() {
           <div className="pall__head">
             <span className="pkicker">NO TIME TO PLAY?</span>
             <h2 id="everything-title">Everything, on one page</h2>
-            <p>{PROFILE.oneLiner} The same facts the islands reveal, in reading order.</p>
+            <p>{PROFILE.oneLiner}</p>
           </div>
           {WORLDS.map((w) => (
             <article key={w.id} className="pall__world" style={{ ['--land' as string]: w.colors.land }}>
@@ -23,12 +22,11 @@ export default function Home() {
                   <h3><Link href={`/play/${w.id}`}>{w.short}</Link></h3>
                 </div>
               </header>
-              {w.stats && <Stats stats={w.stats} />}
-              <ul className="pfacts">
-                {w.wins.map((win) => (
-                  <li key={win.id}><strong>{win.label}</strong> <em>{win.tag} · {win.period}</em> {win.detail}</li>
+              <dl className="ppanel__list">
+                {w.summary.map((x) => (
+                  <div key={x.t}><dt>{x.t}</dt><dd>{x.d}</dd></div>
                 ))}
-              </ul>
+              </dl>
             </article>
           ))}
           <p className="pall__contact">
