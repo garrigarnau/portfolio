@@ -3,6 +3,7 @@
 import Link from 'next/link'
 import { otherWorlds, type World } from '@/lib/career'
 import { useJournal, winKey } from '@/lib/journal'
+import SummaryList from '@/components/play/SummaryList'
 
 // Beside the level: the island at a glance (short titles, a few words each), coins found, and tunnels to the other islands.
 export default function IslandPanel({ world }: { world: World }) {
@@ -11,11 +12,7 @@ export default function IslandPanel({ world }: { world: World }) {
     <aside id="glance" className="ppanel" aria-label={`${world.short} at a glance`} style={{ ['--land' as string]: world.colors.land }}>
       <span className="pkicker">ISLAND {world.order}</span>
       <h1>{world.short}</h1>
-      <dl className="ppanel__list">
-        {world.summary.map((s) => (
-          <div key={s.t}><dt>{s.t}</dt><dd>{s.d}</dd></div>
-        ))}
-      </dl>
+      <SummaryList items={world.summary} />
       <div className="ppanel__coins" aria-label="Coins on this island">
         {world.wins.map((w) => (
           <i key={w.id} className={j.wins.includes(winKey(world.id, w.id)) ? 'on' : ''}>{w.label}</i>
