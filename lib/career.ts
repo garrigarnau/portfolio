@@ -56,6 +56,7 @@ export const PROFILE = {
   github: 'https://github.com/garrigarnau',
   cv: '/Arnau_Garriga_Torne_CV.pdf',
   thesis: '/Arnau_Garriga_Torne_Thesis.pdf',
+  letter: '/Arnau_Garriga_Torne_Recommendation_Amstro.pdf',
   oneLiner: 'A builder who works with AI, and sells what he builds.',
   roles: 'Founding Sales Engineer · Data Engineer · Builder',
 }
@@ -69,7 +70,7 @@ export const WORLDS: World[] = [
     period: 'Builder + AI',
     tagline: 'What I’m good at, what I like doing, and what I’ve built.',
     summary: [
-      { t: 'Builder', d: 'Livea, AI for small companies, a route optimizer', more: 'Livea: AI ticketing on WhatsApp for property managers. For small companies: an HR chatbot on Teams, AI email triage and document extraction (70% less manual entry). A route optimizer for my first client.' },
+      { t: 'Builder', d: 'Livea, AI for small companies, a route optimizer', more: 'Livea: AI ticketing on WhatsApp for property managers. For small companies: an HR chatbot on Teams, AI email triage and document extraction (70% less manual entry). A route optimizer for my first client.', link: { label: 'Recommendation letter from Amstro (PDF)', href: '/Arnau_Garriga_Torne_Recommendation_Amstro.pdf' } },
       { t: 'AI engineer', d: 'RAG systems, explainable ML (thesis 9.6/10)', more: 'RAG systems and production optimization for pharma at Aizon. Thesis: an explainable model that predicts pharma batch yield, beat XGBoost, graded 9.6/10.', link: { label: 'Read the thesis (PDF)', href: '/Arnau_Garriga_Torne_Thesis.pdf' } },
       { t: 'Technical seller', d: 'Demos, deals, security reviews', more: 'Demos for pharma at Aizon. At Prosper: technical lead on 49 deals, RFPs, security and HIPAA questionnaires.' },
       { t: 'Likes', d: 'Customers and code. Build fast, learn fast.', more: 'Sitting between customers and engineering: find the real problem, then ship something fast to solve it.' },
@@ -96,7 +97,7 @@ export const WORLDS: World[] = [
     entries: [
       { org: 'Livea', role: 'AI ticketing system (side project)', period: '12/2025 – 01/2026',
         points: ['AI-powered ticketing for real estate managers with WhatsApp integration, automating customer service and property management.', 'Python, LangChain, WhatsApp API, AI agents, React, Nest.js, FastAPI.'] },
-      { org: 'AI Consulting for SMEs', role: 'AI integration & consulting (freelance)', period: '02/2025 – 01/2026',
+      { org: 'AI Consulting for SMEs', role: 'AI integration & consulting (freelance)', period: '02/2025 – 01/2026', link: { label: 'Recommendation letter from Amstro (PDF)', href: '/Arnau_Garriga_Torne_Recommendation_Amstro.pdf' },
         points: ['HR chatbot on Microsoft Teams (RAG), an email platform with AI-powered decisions, and a document extraction pipeline that cut manual entry by 70%.', 'Python, RAG, knowledge graphs, LLMs and SLMs in the Microsoft environment.'] },
       { org: 'Carns Romeu S.L. & Enna Women', role: 'Freelance projects', period: '11/2022 – 06/2023',
         points: ['Built and deployed a route optimization model for logistics (Python, Java, Google Cloud, Google Maps API).', 'Automated market data collection, aggregation and visualization with privacy compliance.'] },
@@ -124,7 +125,7 @@ export const WORLDS: World[] = [
       { t: '2022 · UAB', d: 'B.S. Data Engineering', more: 'B.S. Data Engineering at Universitat Autònoma de Barcelona, 2022–2026: databases, cloud, big data, machine learning.' },
       { t: '2024 · Lawwwing', d: 'Data pipelines intern', more: 'Python and SQL pipelines for lead generation: web scraping, PDF parsing, scheduled jobs on VMs.' },
       { t: '2025–26 · Aizon AI', d: 'AI engineer + technical sales', more: 'Technical sales, demos and demo tools for pharma clients, plus AI for production optimization and RAG.' },
-      { t: '2025–26 · Side projects', d: 'Livea, AI for small companies', more: 'Livea: AI ticketing on WhatsApp for property managers. For small companies: an HR chatbot on Teams, AI email triage and document extraction (70% less manual entry).' },
+      { t: '2025–26 · Side projects', d: 'Livea, AI for small companies', more: 'Livea: AI ticketing on WhatsApp for property managers. For small companies: an HR chatbot on Teams, AI email triage and document extraction (70% less manual entry).', link: { label: 'Recommendation letter from Amstro (PDF)', href: '/Arnau_Garriga_Torne_Recommendation_Amstro.pdf' } },
       { t: '2026 · Thesis', d: 'Explainable ML, 9.6/10', more: 'Explainable ML for pharma root cause analysis, with Aizon: 15.6% less error than the baseline, beat XGBoost, about $5M a year in yield found.', link: { label: 'Read the thesis (PDF)', href: '/Arnau_Garriga_Torne_Thesis.pdf' } },
       { t: '2026 · Prosper AI', d: 'Founding Sales Engineer', more: 'Joined as Forward Deployed Engineer in July 2026, Founding Sales Engineer since September.' },
     ],
@@ -155,7 +156,7 @@ export const WORLDS: World[] = [
         points: ['Python and SQL systems for lead generation and market analysis: web scraping, PDF parsing, cron jobs on VMs.'] },
       { org: 'Livea', role: 'AI ticketing system (side project)', period: '12/2025 – 01/2026',
         points: ['AI-powered ticketing for real estate managers with WhatsApp integration, automating customer service and property management.'] },
-      { org: 'AI Consulting for SMEs', role: 'AI integration & consulting (side project)', period: '02/2025 – 01/2026',
+      { org: 'AI Consulting for SMEs', role: 'AI integration & consulting (side project)', period: '02/2025 – 01/2026', link: { label: 'Recommendation letter from Amstro (PDF)', href: '/Arnau_Garriga_Torne_Recommendation_Amstro.pdf' },
         points: ['HR chatbot on Microsoft Teams (RAG), an email platform with AI-powered decisions, and a document extraction pipeline that cut manual entry by 70%.'] },
       { org: 'Universitat Autònoma de Barcelona', role: 'B.S. in Data Engineering', period: '09/2022 – 2026',
         points: ['Data engineering: relational and NoSQL databases, parallel programming, cloud computing, big data, data security.', 'Data science: statistics, machine learning, deep learning, optimization, signal and image processing.'] },

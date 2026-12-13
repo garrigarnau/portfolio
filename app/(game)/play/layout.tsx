@@ -15,7 +15,7 @@ export default function IslandLayout({ children }: { children: React.ReactNode }
         <Link href="/" className="pbar__brand">ARNAU · MAP</Link>
         <nav className="pbar__links" aria-label="Game">
           <Link href="/#everything">Read everything</Link>
-          <Link href="/classic">Classic site</Link>
+          <Link href="/classic">Clean version</Link>
           <a href={PROFILE.cv} download>CV</a>
           <SoundButton />
         </nav>
