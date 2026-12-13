@@ -136,6 +136,7 @@ export default function HomeMap() {
           <nav className="phome__menu" aria-label="Site">
             <a className="phome__chip phome__chip--wide" href="#everything">Read everything</a>
             <a className="phome__chip" href={PROFILE.cv} download>CV</a>
+            <a className="phome__chip" href="/classic"><span className="phome__long">Clean version</span><span className="phome__short">Clean</span></a>
             <SoundButton className="phome__chip" />
           </nav>
         </div>
