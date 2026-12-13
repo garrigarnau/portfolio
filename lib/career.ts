@@ -188,7 +188,6 @@ export const WORLDS: World[] = [
       { value: '1,000+', label: 'Live demos', context: 'Run by 12+ Account Executives on the platform he built' },
       { value: '47', label: 'Deals supported', context: 'As the technical point of contact' },
       { value: '$2.1M', label: 'Closed-won', context: '13 deals, plus $10.6M still open' },
-      { value: '7 of 9', label: 'Won with a custom demo', context: 'Closed deals where he built one, out of 60+ custom demos' },
     ],
     wins: [
       { id: 'fde', label: 'Joined as FDE', tag: 'The journey', period: '07/2026',
@@ -200,7 +199,7 @@ export const WORLDS: World[] = [
         stat: { value: '1,000+', context: 'live demos by 12+ Account Executives' } },
       { id: 'custom', label: 'Custom demos', tag: 'What I built', period: '2026',
         detail: 'A demo of whatever a buyer needs, even when the product can’t do it yet.',
-        stat: { value: '7 of 9', context: 'closed deals with a custom demo were won (60+ built)' } },
+        stat: { value: '60+', context: 'custom demos built for buyers' } },
       { id: 'ehr', label: 'EHR integrations', tag: 'What I built', period: '2026',
         detail: 'Production code for athenaOne, ModMed, eClinicalWorks and gGastro, so what a buyer sees in the demo is what they get after signing.' },
       { id: 'deals', label: 'In the deal', tag: 'Technical sales', period: '2026',
@@ -212,7 +211,7 @@ export const WORLDS: World[] = [
         points: [
           'Built and owns the demo platform where 12+ Account Executives have run 1,000+ live demos: voice agents for each specialty and EHR, across the whole patient journey.',
           'Founded the Sales Engineering function: built the voice agents and turned each new product into a demo flow.',
-          'Supported 47 deals: 13 closed-won worth $2.1M, plus $10.6M in open pipeline. Built 60+ custom demos; 7 of 9 closed deals with one were won.',
+          'Supported 47 deals: 13 closed-won worth $2.1M, plus $10.6M in open pipeline. Built 60+ custom demos for needs the product did not yet cover.',
           'Technical point of contact in deals: RFPs, security and technical questionnaires, integrations, data handling and HIPAA.',
           'Production code for EHR integrations (athenaOne, ModMed, eClinicalWorks, gGastro), so the demo matches what a client gets after signing.',
           'Turned recurring prospect needs into fully productized capabilities that opened new sales paths.',
@@ -222,7 +221,7 @@ export const WORLDS: World[] = [
     ],
     questions: [
       { q: 'What do you do at Prosper?', a: 'I’m the Founding Sales Engineer. I built and own the demo platform our 12+ AEs use, turn every new product into a demo, and I’m the technical person in deals.' },
-      { q: 'What is your best result?', a: '60+ custom demos for things the product could not do yet. 7 of the 9 closed deals that had one were won.' },
+      { q: 'What is your best result?', a: '$2.1M closed-won across 13 deals, plus $10.6M in open pipeline. And 60+ custom demos for things the product could not do yet.' },
       { q: 'Do you still write code?', a: 'Yes. Production code for EHR integrations like athenaOne, ModMed and eClinicalWorks, so what a buyer sees in the demo is what they get.' },
     ],
     callbacks: {

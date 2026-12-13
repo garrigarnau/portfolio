@@ -10,7 +10,7 @@ The homepage (`/`) is a full-screen world map with three islands joined by bridg
 | **Career** (`/play/career`) | Every step, 2022 → 2026 | Thesis graded 9.6/10 | UAB · Freelance · Lawwwing · Aizon AI · Thesis | Root Cause |
 | **Prosper AI** (`/play/prosper`, biggest) | Founding Sales Engineer, now | $2.1M closed-won | Joined as FDE · Sales Eng #1 · Demo platform · Custom demos · EHR integrations · In the deal | Demo Day |
 
-Coins show a short, general label; picking one up shows the specific fact. Prosper has a strip of headline numbers (1,000+ demos · 47 deals · $2.1M · 7 of 9), each with what it means.
+Coins show a short, general label; picking one up shows the specific fact. Prosper has a strip of headline numbers (1,000+ demos · 47 deals · $2.1M), each with what it means.
 
 ## The homepage map
 
