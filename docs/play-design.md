@@ -8,9 +8,9 @@ The homepage (`/`) is a full-screen world map with three islands joined by bridg
 |---|---|---|---|---|
 | **Who I am** (`/play/who`) | A builder who works with AI | I build things with AI | Builder · AI engineer · Technical seller · What I like · Off the clock | Route Rush |
 | **Career** (`/play/career`) | Every step, 2022 → 2026 | Thesis graded 9.6/10 | UAB · Lawwwing · Aizon AI · Side projects · Thesis | Root Cause |
-| **Prosper AI** (`/play/prosper`, biggest) | Founding Sales Engineer, now | $12.7M in deals supported | Joined as FDE · Sales Eng #1 · Demo platform · Custom demos · EHR integrations · In the deal | Demo Day |
+| **Prosper AI** (`/play/prosper`, biggest) | Founding Sales Engineer, now | $15.1M in deals supported | Joined as FDE · Sales Eng #1 · Demo platform · Custom demos · EHR integrations · In the deal | Demo Day |
 
-Coins show a short, general label; picking one up shows the specific fact. Prosper has a strip of headline numbers (1,000+ demos · 47 deals · $12.7M supported), each with what it means.
+Coins show a short, general label; picking one up shows the specific fact. Prosper has a strip of headline numbers (1,000+ demos · 49 deals · $15.1M supported), each with what it means.
 
 ## The homepage map
 
