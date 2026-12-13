@@ -9,12 +9,13 @@ export default function Journal() {
   const j = useJournal()
   const total = WORLDS.reduce((n, w) => n + w.wins.length, 0)
   const seen = WORLDS.filter((w) => j.visited.includes(w.id))
+  const got = WORLDS.reduce((n, w) => n + w.wins.filter((win) => j.wins.includes(winKey(w.id, win.id))).length, 0)
 
   return (
     <aside className="pjournal" aria-label="Your journal">
       <div className="pjournal__head">
         <span className="pkicker">JOURNAL</span>
-        <span className="pjournal__count">{j.wins.length}/{total} wins</span>
+        <span className="pjournal__count">{got}/{total} coins</span>
       </div>
       {seen.length === 0 ? (
         <p className="pjournal__empty">Empty for now. Each island you visit adds what you learned here, and later islands build on it.</p>

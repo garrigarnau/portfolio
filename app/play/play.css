@@ -91,13 +91,45 @@
 .pall__contact{margin:0;font-family:var(--font-pixel),monospace;font-size:12px;color:var(--p-muted)}
 .pall__contact a{color:var(--p-ink);box-shadow:inset 0 -3px 0 var(--p-gold)}
 
-/* ---------- wins: collectible item cards, numbered like an inventory ---------- */
-.pwins{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:14px;counter-reset:item}
-.pwins li{counter-increment:item;position:relative;display:flex;flex-direction:column;gap:6px;padding:28px 12px 12px;background:#fff6d6;box-shadow:inset 0 0 0 2px #1c2230,inset 0 -6px 0 #f1dc93;margin:2px}
-.pwins li::before{content:'ITEM ' counter(item, decimal-leading-zero);position:absolute;top:8px;left:12px;font-family:var(--font-pixel),monospace;font-size:10px;color:#a87a12}
-.pwins li::after{content:'';position:absolute;top:8px;right:10px;width:12px;height:12px;background:var(--p-gold);box-shadow:0 0 0 2px #c48a12;transform:rotate(45deg)}
-.pwins strong{font-size:1.15rem;line-height:1.15;letter-spacing:-.01em}
-.pwins span{font-size:14px;line-height:1.4;color:#4d5566}
+/* ---------- coins: collectible item cards that open a popup ---------- */
+.pwins{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:14px;counter-reset:item}
+.pwins li{counter-increment:item;display:flex}
+.pcoin{position:relative;flex:1;display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;font:inherit;color:var(--p-ink);cursor:pointer;
+  padding:30px 12px 12px;margin:2px;border:0;background:#fff6d6;box-shadow:inset 0 0 0 2px #1c2230,inset 0 -6px 0 #f1dc93;transition:transform .08s steps(2)}
+.pcoin::before{content:'ITEM ' counter(item, decimal-leading-zero);position:absolute;top:9px;left:12px;font-family:var(--font-pixel),monospace;font-size:10px;color:#a87a12}
+.pcoin::after{content:'';position:absolute;top:9px;right:11px;width:12px;height:12px;background:var(--p-gold);box-shadow:0 0 0 2px #c48a12;transform:rotate(45deg)}
+.pcoin:hover{background:var(--p-gold);transform:translateY(-3px)}
+.pcoin:hover::after{background:#fff}
+.pcoin:active{transform:translateY(2px)}
+.pcoin__tag{font-size:12px;font-weight:600;color:#7a5a12}
+.pcoin strong{font-size:1.2rem;line-height:1.15;letter-spacing:-.01em}
+.pcoin__period{font-family:var(--font-pixel),monospace;font-size:10px;color:var(--p-muted)}
+.pcoin__open{margin-top:auto;padding-top:8px;font-family:var(--font-pixel),monospace;font-size:10px;color:var(--p-rust)}
+
+/* popup: a dialog box, same frame as the game */
+.ppop{border:0;padding:0;background:transparent;max-width:min(520px,calc(100vw - 32px));width:100%;color:var(--p-ink)}
+.ppop::backdrop{background:#1c2230b3}
+.ppop__body{background:var(--p-paper);box-shadow:var(--frame),var(--drop);margin:var(--px);padding:22px;display:flex;flex-direction:column;gap:10px;font-family:var(--font-archivo),system-ui,sans-serif}
+.ppop__body h3{margin:0;font-size:1.8rem;line-height:1.05;letter-spacing:-.02em}
+.ppop__body p{margin:0;font-size:16px;line-height:1.5}
+.ppop__stat{display:flex;gap:12px;align-items:center;background:var(--p-ink);color:#fff;padding:12px 14px}
+.ppop__stat b{font-family:var(--font-pixel),monospace;font-weight:400;font-size:1.4rem;color:var(--p-gold);white-space:nowrap}
+.ppop__stat span{font-size:14px;line-height:1.35}
+.ppop__body .pbtn{align-self:flex-start;border:0;cursor:pointer;margin-top:4px}
+
+/* headline numbers, each with its context */
+.pstats{margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));background:var(--p-ink);color:#fff;box-shadow:var(--frame);margin:var(--px)}
+.pstats div{padding:14px 16px;display:flex;flex-direction:column;gap:4px;border-right:2px dashed #ffffff26}
+.pstats div:last-child{border-right:0}
+.pstats dd{display:contents}
+.pstats dd b{order:0;font-family:var(--font-pixel),monospace;font-weight:400;font-size:clamp(1.5rem,3vw,2rem);color:var(--p-gold);line-height:1.1}
+.pstats dt{order:1;font-weight:700;font-size:15px}
+.pstats dd span{order:2;font-size:13px;line-height:1.35;color:#c4ccda}
+/* read-everything: plain fact list */
+.pfacts{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px;font-size:15px}
+.pfacts li{padding-left:16px;position:relative}
+.pfacts li::before{content:'★';position:absolute;left:0;color:#c48a12;font-size:12px;top:3px}
+.pfacts em{font-style:normal;font-family:var(--font-pixel),monospace;font-size:10px;color:var(--p-muted)}
 
 /* ---------- world page ---------- */
 .pcrumbs{display:flex;justify-content:space-between;gap:12px;font-family:var(--font-pixel),monospace;font-size:12px}
@@ -154,4 +186,4 @@
 .pbtn:active{transform:translateY(var(--px));box-shadow:none}
 .pbtn--ghost{background:var(--p-paper);color:var(--p-ink);box-shadow:inset 0 0 0 3px var(--p-ink),0 var(--px) 0 var(--p-ink)}
 .pbtn--ghost:hover{background:var(--p-gold);color:var(--p-ink)}
-@media (prefers-reduced-motion:reduce){.pmap__me,.pbtn,.psign__opts button,.pmap__quick a{transition:none}.pintro h1::after,.pcallbacks p::after{animation:none}}
+@media (prefers-reduced-motion:reduce){.pmap__me,.pbtn,.psign__opts button,.pmap__quick a,.pcoin{transition:none}.pintro h1::after,.pcallbacks p::after{animation:none}}
